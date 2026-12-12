@@ -20,7 +20,7 @@ function Load({ go }: { go: (id: string) => void }) {
 
 const ACCOUNTS = [
   { key: 'manager', img: 'img/account-manager.png', icon: 'circle', title: 'Company Account\nfor Managers', body: 'I manage a company and want to keep my business and team members safe', next: 'company-tuto-1' },
-  { key: 'staff', img: 'img/account-staff.png', icon: 'scatter', title: 'Company Account\nfor Staff', body: 'I received an invitation\nfrom my company', next: 'todo-company-code-confirmation' },
+  { key: 'staff', img: 'img/account-staff.png', icon: 'scatter', title: 'Company Account\nfor Staff', body: 'I received an invitation\nfrom my company', next: 'employee-code' },
   { key: 'guard', img: 'img/account-guard.png', icon: 'shield', title: 'Licensed\nSecurity Guard', body: 'I am SIA licensed and want to join the community Asapp', next: 'todo-security-tuto1' },
 ];
 
@@ -41,7 +41,7 @@ export const signin: FlowDef = {
         <Screen bottom={
           <BottomBar>
             <Button variant="text" onClick={() => nav.go('company-or-security')}>Create an account</Button>
-            <Button variant="contained" onClick={() => nav.go('todo-main-buton-screen')}>Sign in</Button>
+            <Button variant="contained" onClick={() => nav.go('intervention-main')}>Sign in</Button>
           </BottomBar>
         }>
           <h1 className="headline-6 proto-title">Login to Your Account</h1>
