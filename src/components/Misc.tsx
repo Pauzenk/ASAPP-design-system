@@ -69,12 +69,14 @@ export interface AvatarProps {
   name: string;
   src?: string;
   size?: number;
+  /** "circle" for people in lists and chat; "square" (8px corners) as used in the Figma cards. */
+  shape?: 'circle' | 'square';
 }
 
-export function Avatar({ name, src, size = 40 }: AvatarProps) {
+export function Avatar({ name, src, size = 40, shape = 'circle' }: AvatarProps) {
   const initials = name.split(/\s+/).map((p) => p[0]).slice(0, 2).join('').toUpperCase();
   return (
-    <span className="asp-avatar subtitle-2" style={{ width: size, height: size, fontSize: Math.round(size * 0.38) }} aria-label={name} role="img">
+    <span className={'asp-avatar subtitle-2' + (shape === 'square' ? ' asp-avatar--square' : '')} style={{ width: size, height: size, fontSize: Math.round(size * 0.38) }} aria-label={name} role="img">
       {src ? <img src={src} alt="" /> : initials}
     </span>
   );

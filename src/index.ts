@@ -6,6 +6,7 @@ export * from './components/TextField';
 export * from './components/Selection';
 export * from './components/AppBar';
 export * from './components/Card';
+export * from './components/Cards';
 export * from './components/ListItem';
 export * from './components/Dialog';
 export * from './components/Banner';

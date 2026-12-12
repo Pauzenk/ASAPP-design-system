@@ -21,7 +21,7 @@ ReactDOM.createRoot(document.getElementById('r')).render(h('div', { className: '
   box(h(D.TextField, { label: 'Phone number', helper: 'We send a code by SMS' }), h(D.TextField, { label: 'Phone number', defaultValue: '+33 6 12', error: 'This number is incomplete' })),
   box(h(D.Checkbox, { label: 'Remember me', defaultChecked: true }), h(D.Radio, { name: 'p', label: 'Debit card', defaultChecked: true }), h(D.Radio, { name: 'p', label: 'Direct debit' })),
   h('div', null, h(D.AppBar, { title: "Tomorrow's needs", actions: 'Mon 28 Apr' })),
-  box(h(D.Card, { overline: 'Mission', title: 'Night patrol', body: 'Warehouse 4, 22:00 to 06:00', actions: h(D.Button, { variant: 'text' }, 'Details') })),
+  box(h(D.Card, { avatar: 'MD', title: 'Night patrol', subtitle: 'Warehouse 4', body: '22:00 to 06:00', actions: h(D.Button, { variant: 'text' }, 'Details') })),
   h('div', { style: { background: '#fff' } }, h(D.ListItem, { primary: 'Marc Durand', secondary: 'Agent, on duty', leading: h(D.Avatar, { name: 'Marc Durand' }), trailing: h(D.Icon, { name: 'chevron-right' }) }), h(D.Divider, { label: 'or' })),
   box(h(D.Dialog, { title: 'Cancel the mission?', actions: [h(D.Button, { variant: 'text', key: 1 }, 'Keep'), h(D.Button, { variant: 'text', key: 2 }, 'Cancel it')] }, 'The guard is told at once.')),
   box(h(D.Banner, { icon: 'info' }, 'This is not a final order.'), h(D.Tabs, { options: ['Direct debit', 'Debit card'] })),

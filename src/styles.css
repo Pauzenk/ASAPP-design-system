@@ -84,20 +84,116 @@
 .asp-iconbtn--dark:hover { background: rgba(44, 46, 60, .06); }
 
 /* Card */
-.asp-card { display: flex; flex-direction: column; width: 100%; max-width: 344px; text-align: left; font: inherit; color: var(--on-surface-high); background: var(--on-primary-high); border-radius: var(--radius-md); overflow: hidden; border: 1px solid transparent; padding: 0; position: relative; }
-.asp-card--elevated { box-shadow: var(--shadow-card); }
-.asp-card--outlined { border-color: var(--outline); }
-.asp-card.is-interactive { cursor: pointer; transition: box-shadow .15s, background .15s; }
-.asp-card.is-interactive:hover { background: #fafafa; }
-.asp-card.is-interactive:active { background: #f2f2f4; }
-.asp-card.is-selected { border-color: var(--max-accent); }
-.asp-card.is-selected::after { content: ''; position: absolute; inset: 0; background: var(--state-selected); opacity: .08; pointer-events: none; }
+.asp-accent { color: var(--max-accent); }
+.asp-avatar.asp-avatar--square { border-radius: var(--radius-md); }
+
+/* Cards: Figma "ΩElements/1. Container" + "1. Image top" */
+.asp-card { display: flex; flex-direction: column; width: 100%; max-width: 344px; text-align: left; color: var(--on-surface-high); background: var(--on-primary-high); overflow: hidden; border: 1px solid transparent; position: relative; isolation: isolate; }
+.asp-card--r-lg { border-radius: var(--radius-lg); }
+.asp-card--r-sm { border-radius: var(--radius-sm); }
+.asp-card--elevated { box-shadow: var(--elevation-1); }
+.asp-card--outlined { border-color: rgba(0, 0, 0, .12); }
+.asp-card::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: transparent; transition: background .15s; }
+.asp-card.is-hover::after, .asp-card.is-interactive:hover::after { background: rgba(0, 0, 0, .04); }
+.asp-card.is-focused::after, .asp-card.is-interactive:focus-visible::after { background: rgba(0, 0, 0, .12); }
+.asp-card.is-pressed::after, .asp-card.is-interactive:active::after { background: rgba(217, 217, 227, .4); }
 .asp-card.is-dragged { box-shadow: var(--elevation-8); }
-.asp-card.is-disabled { opacity: .5; box-shadow: none; cursor: default; }
-.asp-card__media { aspect-ratio: 16 / 9; background: var(--surface-overlay); }
+.asp-card.is-selected::after { background: rgba(142, 158, 207, .2); }
+.asp-card--outlined.is-selected { border-color: var(--primary-500); }
+.asp-card--r-lg.is-selected::after { background: rgba(98, 0, 238, .04); }
+.asp-card--r-lg.asp-card--outlined.is-selected::after { background: rgba(0, 0, 0, .1); }
+.asp-card.is-disabled { background: var(--surface); color: var(--on-surface-disabled); }
+.asp-card--r-lg.is-disabled { box-shadow: none; }
+.asp-card.is-disabled .asp-card__media, .asp-card.is-disabled img { opacity: .5; }
+.asp-card.is-interactive { cursor: pointer; }
+.asp-card__check { position: absolute; top: 8px; right: 8px; z-index: 3; color: var(--state-overlay); display: inline-flex; }
+.asp-card__check svg { background: radial-gradient(circle, #fff 45%, transparent 46%); border-radius: 50%; }
+.asp-card__header { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4); min-height: 72px; }
+.asp-card__header.has-divider { border-bottom: 1px solid rgba(217, 217, 227, .4); }
+.asp-card__heading { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.asp-card__action { border: 0; background: none; padding: 0; cursor: pointer; color: var(--on-surface-medium); display: inline-flex; position: relative; z-index: 3; }
+.asp-card__header.has-divider .asp-card__action { color: var(--primary-500); }
+.asp-card__action:focus-visible { outline: 2px solid var(--max-accent); outline-offset: 2px; border-radius: 4px; }
+.asp-card__media { height: 194px; background: rgba(154, 154, 172, .38); display: grid; place-items: center; overflow: hidden; }
 .asp-card__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.asp-card__body { display: grid; gap: var(--space-1); padding: var(--space-4); }
-.asp-card__actions { display: flex; gap: var(--space-2); padding: 0 var(--space-2) var(--space-2); }
+.asp-card__placeholder { opacity: .7; display: inline-flex; }
+.asp-card__placeholder path { fill: var(--on-surface-medium); }
+.asp-card__text { padding: 18px var(--space-4); white-space: pre-line; }
+.asp-card__media + .asp-card__text { padding-top: 13px; padding-bottom: 0; }
+.asp-card__actions { display: flex; gap: var(--space-4); padding: 7px var(--space-4); min-height: 54px; align-items: center; }
+.asp-card__actions.is-end { justify-content: flex-end; }
+
+/* Text tiles: Figma "ΩElements/2. Text tiles" */
+.asp-tile { display: flex; align-items: center; gap: var(--space-4); padding: 12px var(--space-4); color: var(--on-surface-high); }
+.asp-tile__text { flex: 1; min-width: 0; display: grid; gap: 4px; }
+.asp-tile--h4 .asp-tile__text { gap: 4px; }
+.asp-tile--h6 .asp-tile__text { gap: 1px; }
+.asp-tile__rating { display: flex; align-items: center; gap: var(--space-2); }
+.asp-hearts { display: inline-flex; gap: 2px; color: rgba(187, 134, 252, .27); }
+.asp-hearts .is-on { color: var(--primary-500); }
+.asp-hearts span { display: inline-flex; }
+.asp-tile__trailing { display: inline-flex; color: var(--primary-500); }
+.asp-section-title { padding: 12px var(--space-4); }
+.asp-section-title.is-flush { padding-left: 0; padding-right: 0; }
+.asp-section-title.is-accent { color: var(--max-accent); }
+.asp-section-title.is-info { color: var(--error); }
+
+/* Action tile: Figma "Add new team member" */
+.asp-action-tile { display: flex; align-items: center; gap: var(--space-4); width: 100%; max-width: 344px; min-height: 64px; padding: 9px var(--space-4); border: 1px dashed var(--outline); border-radius: var(--radius-lg); background: none; color: var(--on-surface-high); text-align: left; cursor: pointer; transition: background .15s; }
+.asp-action-tile:hover { background: rgba(0, 0, 0, .04); }
+.asp-action-tile:focus-visible { outline: 2px solid var(--max-accent); outline-offset: 2px; }
+.asp-action-tile:disabled { cursor: default; color: var(--on-surface-disabled); background: none; }
+.asp-action-tile__text { flex: 1; display: grid; gap: 3px; }
+.asp-action-tile__text .body-2 { opacity: .7; }
+.asp-action-tile .asp-icon { color: var(--on-surface-medium); }
+
+/* Report data */
+.asp-info-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--space-4); }
+.asp-info { min-height: 60px; padding: 9px 0 8px; display: grid; align-content: start; gap: 3px; min-width: 0; }
+.asp-info.is-wide { grid-column: 1 / -1; }
+.asp-info__label { opacity: .7; }
+
+/* Route card: Figma "map Card" */
+.asp-route { display: flex; align-items: center; gap: var(--space-4); width: 100%; max-width: 304px; padding: var(--space-4); background: var(--on-primary-high); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); color: var(--on-surface-high); }
+.asp-route.is-step { padding: var(--space-6) var(--space-4); }
+.asp-route__text { flex: 1; min-width: 0; display: grid; gap: var(--space-2); }
+.asp-route__step { flex: none; width: 47px; display: inline-flex; align-items: center; justify-content: center; gap: 3px; font-size: 34px; line-height: 42px; font-weight: 700; }
+.asp-route__step i { width: 8px; height: 8px; border-radius: 50%; background: var(--secondary-500); }
+.asp-route__icon { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--secondary-500); color: var(--primary-500); display: grid; place-items: center; box-shadow: 0 0 0 1px var(--secondary-500), 0 0 0 4px rgba(255, 189, 141, .25); }
+
+/* Photo strip */
+.asp-photos { display: flex; gap: var(--space-4); overflow-x: auto; padding: var(--space-2) 0; scrollbar-width: none; }
+.asp-photos img, .asp-photos__add { flex: none; width: 100px; height: 100px; border-radius: var(--radius-lg); object-fit: cover; }
+.asp-photos__add { border: 2px dashed var(--outline); background: none; color: var(--on-surface-medium); display: grid; place-items: center; cursor: pointer; }
+.asp-photos__add:focus-visible { outline: 2px solid var(--max-accent); outline-offset: 2px; }
+
+/* Job card: Figma "Profile/Security/Job complited" */
+.asp-job { width: 100%; max-width: 382px; background: var(--on-primary-high); border-radius: var(--radius-lg); box-shadow: var(--elevation-1); color: var(--on-surface-high); padding: var(--space-2) var(--space-4) 0; overflow: hidden; }
+.asp-job__head { display: flex; gap: var(--space-4); padding: var(--space-4) 0 var(--space-4); border-bottom: 1px solid rgba(217, 217, 227, .4); margin-left: 0; }
+.asp-job__head.is-interactive { cursor: pointer; }
+.asp-job__head.is-interactive:focus-visible { outline: 2px solid var(--max-accent); outline-offset: 2px; border-radius: 8px; }
+.asp-job__place { display: grid; gap: 3px; white-space: pre-line; }
+.asp-job__fields { padding: var(--space-2) 0; border-bottom: 1px solid rgba(217, 217, 227, .4); }
+.asp-job__section { padding-bottom: var(--space-2); border-bottom: 1px solid rgba(217, 217, 227, .4); }
+.asp-job__text { white-space: pre-line; padding-bottom: var(--space-2); }
+.asp-job__meta { display: flex; justify-content: space-between; gap: var(--space-4); padding: var(--space-3) 0 var(--space-4); }
+.asp-job__meta span { display: inline-flex; align-items: center; gap: var(--space-2); }
+.asp-job__meta .asp-icon { color: var(--max-accent); }
+
+/* Profile card: Figma "Profile" */
+.asp-profile { width: 100%; max-width: 360px; margin-top: 60px; background: var(--on-primary-high); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); color: var(--on-surface-high); text-align: center; }
+.asp-profile__photo { width: 120px; height: 60px; margin: 0 auto; position: relative; }
+.asp-profile__photo > * { position: absolute; top: -60px; left: 0; width: 120px; height: 120px; border-radius: var(--radius-md); object-fit: cover; }
+.asp-profile__head { display: grid; gap: var(--space-3); justify-items: center; padding: 18px var(--space-4) var(--space-4); margin-top: var(--space-2); border-bottom: 1px solid rgba(217, 217, 227, .4); }
+.asp-profile__head .body-2 { line-height: 24px; }
+.asp-profile__ok { color: var(--max-accent); display: inline-flex; }
+.asp-profile__links { list-style: none; margin: var(--space-2) 0 0; padding: 0; text-align: left; }
+.asp-profile__links button { display: flex; align-items: center; gap: var(--space-8); width: 100%; height: 64px; padding: 0 var(--space-4); border: 0; background: none; color: inherit; cursor: pointer; }
+.asp-profile__links button:hover { background: rgba(0, 0, 0, .04); }
+.asp-profile__links button:focus-visible { outline: 2px solid var(--max-accent); outline-offset: -2px; }
+.asp-profile__links .subtitle-1 { flex: 1; text-align: left; align-self: stretch; display: flex; align-items: center; border-bottom: 1px solid rgba(217, 217, 227, .4); }
+.asp-profile__image { display: block; width: calc(100% - 16px); height: 194px; margin: var(--space-2) auto 0; object-fit: cover; }
+.asp-profile__foot { padding: var(--space-4); display: flex; justify-content: center; }
 
 /* List item — 48/56/64/72/88px */
 .asp-list { display: flex; align-items: center; gap: var(--space-4); width: 100%; min-height: 48px; padding: var(--space-2) var(--space-4); text-align: left; font: inherit; color: var(--on-surface-high); background: transparent; border: 0; }
