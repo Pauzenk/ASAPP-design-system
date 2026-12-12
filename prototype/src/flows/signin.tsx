@@ -41,7 +41,7 @@ export const signin: FlowDef = {
         <Screen bottom={
           <BottomBar>
             <Button variant="text" onClick={() => nav.go('company-or-security')}>Create an account</Button>
-            <Button variant="contained" onClick={() => nav.go('todo-main-buton-screen')}>Sign in</Button>
+            <Button variant="contained" onClick={() => nav.go('intervention-main')}>Sign in</Button>
           </BottomBar>
         }>
           <h1 className="headline-6 proto-title">Login to Your Account</h1>

@@ -92,7 +92,7 @@ export const employeeSignup: FlowDef = {
       id: 'employee-tuto-' + (i + 1), title: 'Tuto' + (i + 1) + ' Emp', node: t.node,
       render: (nav: Nav) => (
         <Tuto step={i + 1} of={3} dots={4} img={t.img} title={t.title} body={t.body} onBack={nav.back}
-          onSkip={() => nav.go('todo-main-buton-screen')} onNext={() => nav.go(i < 2 ? 'employee-tuto-' + (i + 2) : 'todo-main-buton-screen')} />
+          onSkip={() => nav.go('intervention-main')} onNext={() => nav.go(i < 2 ? 'employee-tuto-' + (i + 2) : 'intervention-main')} />
       ),
     })),
   ],

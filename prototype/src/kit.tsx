@@ -1,5 +1,5 @@
 import React from 'react';
-import { Logo, Button, TextField, Icon } from '../../src';
+import { Logo, Button, TextField, Icon, PatternSurface } from '../../src';
 
 /** Navigation handed to every screen: go to a screen id, or back. */
 export interface Nav {
@@ -200,6 +200,41 @@ export function BottomSheet({ title, children, action, onClose }: { title: React
 /** Top-left text button with a back arrow (Figma "Back"). */
 export function BackLink({ onClick }: { onClick: () => void }) {
   return <div className="proto-backlink"><Button variant="text" icon="arrow-back" onClick={onClick}>Back</Button></div>;
+}
+
+/** Curved patterned header of the main screens (menu, logo or a title). Tone "blue" while an intervention runs. */
+export function MainHead({ onMenu, tone = 'cream', title, subtitle }: { onMenu: () => void; tone?: 'cream' | 'blue'; title?: string; subtitle?: string }) {
+  return (
+    <PatternSurface tone="cream" className={'proto-main__head is-' + tone}>
+      <button type="button" className="proto-iconbtn" aria-label="Menu" onClick={onMenu}><Icon name="menu" /></button>
+      {title ? (
+        <div className="proto-main__title"><div className="headline-6">{title}</div>{subtitle ? <div className="body-1">{subtitle}</div> : null}</div>
+      ) : <Logo width={96} />}
+      <span style={{ width: 40 }} />
+    </PatternSurface>
+  );
+}
+
+/** Full-screen message on the topo pattern with the peach dot (Welcome, Job completed, Cancel your call, Thank you). */
+export function Splash({ title, children, actions }: { title: React.ReactNode; children: React.ReactNode; actions: React.ReactNode }) {
+  return (
+    <div className="proto-welcome">
+      <PatternSurface tone="cream" className="proto-welcome__art">
+        <div className="proto-welcome__logo"><Logo mark width={44} /></div>
+        <span className="proto-welcome__dot" />
+      </PatternSurface>
+      <div className="proto-welcome__panel">
+        <h1 className="headline-4">{title}</h1>
+        <div className="body-1 proto-welcome__text">{children}</div>
+        <BottomBar align={React.Children.count(actions) > 1 ? 'between' : 'end'}>{actions}</BottomBar>
+      </div>
+    </div>
+  );
+}
+
+/** Street map backdrop with markers. The map art is a stand-in until the Figma map image is exported. */
+export function MapView({ children }: { children?: React.ReactNode }) {
+  return <div className="proto-map">{children}</div>;
 }
 
 export { Button };
