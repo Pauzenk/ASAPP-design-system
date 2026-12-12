@@ -87,3 +87,14 @@ or in plain HTML/CSS: `<section class="asp-pattern asp-pattern--cream">`. Tones:
 Figma's Starter plan stopped the connector partway, so the components were rebuilt from the file's variables, styles, layer names and sizes rather than from Figma's generated code. Inner details may differ from the file. Missing: custom icons (no export), the "Pattern Asapp" blue and black variants as vectors (over 400 KB each, so they ship as PNG tiles), the Headline 1 to 3 values, spacing and radius variables (the file has none; steps are read from component sizes), and Backdrop, Bottom sheet, Nav drawer, Map elements other than the route card, emails and the Store + Social Media page.
 
 The cards were read directly from Figma (Cards page 0:248, Job card 850:39152, Profile 857:2854: layout, sizes, fills, shadows, text) and rebuilt as `Card`, `CardContainer`, `TextTile`, `SectionTitle`, `ActionTile`, `RouteCard`, `InfoField`/`InfoGrid`, `PhotoStrip`, `JobCard` and `ProfileCard`.
+
+## App prototype
+
+`prototype/` rebuilds the screens of the Figma file *Asapp Security* (page "UI Design") as a clickable React prototype made only from this package's components. It grows one flow per pull request, in the order of the Figma page.
+
+```sh
+npm run prototype            # builds prototype/dist
+npx serve prototype/dist     # or any static server, then open the URL
+```
+
+Each screen keeps its Figma frame name and node id (shown under the phone). Buttons that lead to a flow not built yet open a placeholder.
