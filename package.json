@@ -29,7 +29,8 @@
     "tokens": "node scripts/build-tokens.mjs",
     "build": "npm run tokens && node scripts/build.mjs && tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "prototype": "node scripts/build-prototype.mjs"
+    "prototype": "node scripts/build-prototype.mjs",
+    "landing": "node scripts/build-landing.mjs"
   },
   "peerDependencies": {
     "react": ">=18",
