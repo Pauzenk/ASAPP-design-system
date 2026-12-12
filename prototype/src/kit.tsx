@@ -1,5 +1,5 @@
 import React from 'react';
-import { Logo, Button } from '../../src';
+import { Logo, Button, TextField, Icon } from '../../src';
 
 /** Navigation handed to every screen: go to a screen id, or back. */
 export interface Nav {
@@ -97,6 +97,80 @@ export function notBuilt(name: string): ScreenDef {
       </Screen>
     ),
   };
+}
+
+/** +44 code field and mobile number, as on every phone screen in the file. */
+export function PhoneNumberFields() {
+  return (
+    <div className="proto-phone-row">
+      <TextField variant="outlined" label="Code" defaultValue="+44" trailing={<FlagUK />} className="proto-code" />
+      <TextField variant="outlined" placeholder="Mobile number" type="tel" inputMode="tel" />
+    </div>
+  );
+}
+
+/** Peach disc back button (Figma "back arrow"). */
+export function BackDisc({ onClick, label = 'Back' }: { onClick: () => void; label?: string }) {
+  return (
+    <button type="button" className="proto-backdisc" onClick={onClick} aria-label={label}>
+      <Icon name="arrow-back" size={18} />
+    </button>
+  );
+}
+
+/** Navy 40px next button with the peach progress arc around it (tutorial screens). */
+export function NextRing({ step, of, onClick }: { step: number; of: number; onClick: () => void }) {
+  const r = 27, c = 2 * Math.PI * r, part = c * (step / of);
+  return (
+    <button type="button" className="proto-nextring" onClick={onClick} aria-label={step === of ? 'Finish' : 'Next'}>
+      <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r={r} fill="none" stroke="var(--secondary-500)" strokeWidth="2" strokeLinecap="round"
+          strokeDasharray={part + ' ' + c} transform="rotate(90 32 32)" />
+      </svg>
+      <span><Icon name="arrow-forward" size={18} /></span>
+    </button>
+  );
+}
+
+/** Step counter "1 . ." with the current step large. */
+export function StepDots({ step, of }: { step: number; of: number }) {
+  return (
+    <span className="proto-steps" aria-label={'Step ' + step + ' of ' + of}>
+      {Array.from({ length: of }, (_, i) => i + 1 === step ? <b key={i}>{step}</b> : <i key={i} />)}
+    </span>
+  );
+}
+
+export interface TutoProps {
+  step: number;
+  of: number;
+  img: string;
+  title: string;
+  body: string;
+  onBack: () => void;
+  onNext: () => void;
+  onSkip: () => void;
+}
+
+/** Tutorial page: white illustration top, cream text panel, step counter, skip and the next ring. */
+export function Tuto({ step, of, img, title, body, onBack, onNext, onSkip }: TutoProps) {
+  return (
+    <div className="proto-tuto">
+      <div className="proto-tuto__top">
+        <div className="proto-tuto__bar">
+          <BackDisc onClick={onBack} />
+          <StepDots step={step} of={of} />
+          <Button variant="text" onClick={onSkip}>Skip</Button>
+        </div>
+        <img src={img} alt="" />
+      </div>
+      <div className="proto-tuto__panel">
+        <h1 className="headline-6">{title}</h1>
+        <p className="body-1">{body}</p>
+        <NextRing step={step} of={of} onClick={onNext} />
+      </div>
+    </div>
+  );
 }
 
 export { Button };

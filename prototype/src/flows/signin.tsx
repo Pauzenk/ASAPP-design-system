@@ -1,6 +1,6 @@
 import React from 'react';
-import { Button, Logo, TextField, CardContainer, Icon } from '../../../src';
-import { FlowDef, Screen, BottomBar, FlagUK } from '../kit';
+import { Button, Logo, CardContainer, Icon } from '../../../src';
+import { FlowDef, Screen, BottomBar, PhoneNumberFields } from '../kit';
 
 /** Figma "Load": splash with the full logo, then on to login. */
 function Load({ go }: { go: (id: string) => void }) {
@@ -19,7 +19,7 @@ function Load({ go }: { go: (id: string) => void }) {
 }
 
 const ACCOUNTS = [
-  { key: 'manager', img: 'img/account-manager.png', icon: 'circle', title: 'Company Account\nfor Managers', body: 'I manage a company and want to keep my business and team members safe', next: 'todo-tuto1' },
+  { key: 'manager', img: 'img/account-manager.png', icon: 'circle', title: 'Company Account\nfor Managers', body: 'I manage a company and want to keep my business and team members safe', next: 'company-tuto-1' },
   { key: 'staff', img: 'img/account-staff.png', icon: 'scatter', title: 'Company Account\nfor Staff', body: 'I received an invitation\nfrom my company', next: 'todo-company-code-confirmation' },
   { key: 'guard', img: 'img/account-guard.png', icon: 'shield', title: 'Licensed\nSecurity Guard', body: 'I am SIA licensed and want to join the community Asapp', next: 'todo-security-tuto1' },
 ];
@@ -45,10 +45,7 @@ export const signin: FlowDef = {
           </BottomBar>
         }>
           <h1 className="headline-6 proto-title">Login to Your Account</h1>
-          <div className="proto-phone-row">
-            <TextField variant="outlined" label="Code" defaultValue="+44" trailing={<FlagUK />} className="proto-code" />
-            <TextField variant="outlined" placeholder="Mobile number" type="tel" inputMode="tel" />
-          </div>
+          <PhoneNumberFields />
         </Screen>
       ),
     },
