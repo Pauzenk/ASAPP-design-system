@@ -6,9 +6,10 @@ import { signin } from './flows/signin';
 import { companySignup } from './flows/companySignup';
 import { employeeSignup } from './flows/employeeSignup';
 import { intervention } from './flows/intervention';
+import { teamPayment } from './flows/teamPayment';
 
 /** Flows in the order of the Figma "UI Design" page. Each PR adds one. */
-const FLOWS: FlowDef[] = [signin, companySignup, employeeSignup, intervention];
+const FLOWS: FlowDef[] = [signin, companySignup, employeeSignup, intervention, teamPayment];
 
 /** Targets in flows that are not built yet: they show a placeholder. */
 const PENDING = ['Contact us', 'Security Tuto1', 'Terms and conditions', 'Company menu', 'Allert your community'].map(notBuilt);
