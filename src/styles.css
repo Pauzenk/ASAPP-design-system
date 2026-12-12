@@ -5,7 +5,7 @@
 .asp-muted { color: var(--on-surface-medium); }
 
 /* Button — Figma Buttons / Button (40px tall) */
-.asp-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); height: 40px; padding: 0 var(--space-4); border-radius: var(--radius-sm); border: 1px solid transparent; text-transform: uppercase; cursor: pointer; background: none; transition: background .15s, box-shadow .15s; }
+.asp-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); height: 40px; padding: 0 var(--space-4); border-radius: var(--radius-md); border: 1px solid transparent; text-transform: uppercase; cursor: pointer; background: none; transition: background .15s, box-shadow .15s; }
 .asp-btn--full { width: 100%; height: 48px; }
 .asp-btn--contained { background: var(--primary-500); color: var(--on-primary-high); }
 .asp-btn--contained:hover { box-shadow: var(--elevation-4); }
@@ -53,6 +53,20 @@
 .asp-field.is-error .asp-field__box { border-color: var(--error); box-shadow: 0 0 0 1px var(--error); }
 .asp-field.is-error .asp-field__label, .asp-field.is-error .asp-field__helper, .asp-field__icon { color: var(--error); }
 .asp-field.is-disabled { opacity: .6; }
+/* Outlined field: Figma "2. Outlined" (Inactive, Input, Focused, Error) */
+.asp-ofield { display: grid; gap: 4px; width: 100%; }
+.asp-ofield__box { position: relative; display: flex; align-items: center; height: 56px; padding: 0 var(--space-4); border: 1px solid var(--outline); border-radius: var(--radius-md); background: transparent; transition: border-color .15s, box-shadow .15s; }
+.asp-ofield__box:focus-within { border-color: var(--max-accent); box-shadow: inset 0 0 0 1px var(--max-accent); }
+.asp-ofield__input { flex: 1; width: 0; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--on-surface-high); padding: 0; letter-spacing: .5px; }
+.asp-ofield__input::placeholder { color: var(--on-surface-medium); opacity: 1; }
+.asp-ofield__label { position: absolute; left: 12px; top: -9px; padding: 0 4px; background: var(--asp-field-bg, var(--surface)); color: var(--on-surface-high); line-height: 16px; pointer-events: none; }
+.asp-ofield:not(.has-placeholder) .asp-ofield__input:placeholder-shown:not(:focus) + .asp-ofield__label { top: 16px; font-size: 16px; line-height: 24px; color: var(--on-surface-medium); }
+.asp-ofield__input:focus + .asp-ofield__label { color: var(--max-accent); }
+.asp-ofield__trailing, .asp-ofield__icon { display: inline-flex; margin-left: var(--space-2); flex: none; }
+.asp-ofield__helper { padding: 0 var(--space-4); color: var(--on-surface-medium); }
+.asp-ofield.is-error .asp-ofield__box { border-color: var(--error); box-shadow: inset 0 0 0 1px var(--error); }
+.asp-ofield.is-error .asp-ofield__label, .asp-ofield.is-error .asp-ofield__helper, .asp-ofield__icon { color: var(--error); }
+.asp-ofield.is-disabled { opacity: .6; }
 
 /* Checkbox and radio — 24px */
 .asp-check, .asp-radio { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--on-surface-high); cursor: pointer; position: relative; min-height: 40px; }
