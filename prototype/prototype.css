@@ -245,3 +245,10 @@ a.asp-btn { text-decoration: none; }
 .proto-emplcard { position: relative; }
 .proto-emplcard__photo { position: absolute; z-index: 1; top: 0; left: calc(50% - 60px); width: 120px; height: 120px; padding: 0; border: 0; border-radius: var(--radius-md); background: none; cursor: pointer; }
 .proto-sheet__actions:has(> :nth-child(2)) { justify-content: space-between; }
+
+/* Flow 10: security profile and jobs */
+.proto-jobs__head { margin: 8px 0 0; }
+.proto-jobs__paid { display: flex; justify-content: space-between; align-items: baseline; padding: 16px 0 0; }
+.proto-ncard header > div { min-width: 0; }
+.proto-ncard header .subtitle-1 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.proto-history .asp-job header img { width: 40px; height: 40px; border-radius: 6px; object-fit: cover; }
