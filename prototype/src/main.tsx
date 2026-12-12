@@ -15,7 +15,7 @@ const FLOWS: FlowDef[] = [signin, companySignup, employeeSignup, intervention, c
 const PENDING = ['Security Tuto1', 'Allert your community', 'Choose Payment Plan', 'Team members'].map(notBuilt);
 
 /** Placeholder ids used by earlier flows, now pointing at the built screens. */
-const ALIAS: Record<string, string> = { 'todo-contact-us': 'contact-us', 'todo-terms-and-conditions': 'terms', 'todo-company-menu': 'company-menu' };
+const ALIAS: Record<string, string> = { 'todo-contact-us': 'contact-us', 'todo-terms-and-conditions': 'terms', 'todo-company-menu': 'company-menu', 'todo-team-members': 'team-members', 'todo-choose-payment-plan': 'payment-plans' };
 
 const ALL: Record<string, ScreenDef> = {};
 for (const f of FLOWS) for (const s of f.screens) ALL[s.id] = s;
@@ -34,7 +34,7 @@ function useHash(): [string, (id: string) => void] {
 
 function App() {
   const [id, go] = useHash();
-  const screen = ALL[ALIAS[id] || id] || ALL[FLOWS[0].screens[0].id];
+  const screen = ALL[ALIAS[id]] || ALL[id] || ALL[FLOWS[0].screens[0].id];
   const nav = React.useMemo(() => ({ go, back: () => history.back() }), []);
   return (
     <div className="proto-app">

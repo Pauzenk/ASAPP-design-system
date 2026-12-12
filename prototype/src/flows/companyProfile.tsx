@@ -1,21 +1,6 @@
 import React from 'react';
-import { Button, Icon, TextField, ProfileCard, JobCard, InfoField, PatternSurface } from '../../../src';
-import { FlowDef, Nav, BottomBar, BottomSheet, PhoneNumberFields } from '../kit';
-
-/** Cream page with a back arrow and a title (Figma "Top / Back + title"). */
-function Page({ nav, title, children, bottom, pattern }: { nav: Nav; title: string; children: React.ReactNode; bottom?: React.ReactNode; pattern?: boolean }) {
-  const body = <div className="proto-page__body">{children}</div>;
-  return (
-    <div className="proto-page">
-      <header className="proto-page__bar">
-        <button type="button" className="proto-iconbtn" aria-label="Back" onClick={nav.back}><Icon name="arrow-back" /></button>
-        <h1 className="headline-6">{title}</h1>
-      </header>
-      {pattern ? <PatternSurface tone="cream" className="proto-page__scroll">{body}</PatternSurface> : <div className="proto-page__scroll">{body}</div>}
-      {bottom}
-    </div>
-  );
-}
+import { Button, Icon, TextField, ProfileCard, JobCard, InfoField } from '../../../src';
+import { FlowDef, Nav, BottomBar, BottomSheet, PhoneNumberFields, Page } from '../kit';
 
 /** Figma "Company menu": dark drawer with the profile and the menu links. */
 function Menu({ nav }: { nav: Nav }) {
