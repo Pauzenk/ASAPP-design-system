@@ -98,3 +98,7 @@ npx serve prototype/dist     # or any static server, then open the URL
 ```
 
 Each screen keeps its Figma frame name and node id (shown under the phone). Buttons that lead to a flow not built yet open a placeholder.
+
+## Landing page
+
+`landing/` is the Security Asapp marketing page, built only from the design system (tokens, components, logo, 300px topo pattern). `npm run landing` builds it into `landing/dist`; open `index.html` through any web server.
