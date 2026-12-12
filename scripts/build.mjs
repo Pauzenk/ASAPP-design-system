@@ -11,7 +11,7 @@ writeFileSync('dist/shim/react.cjs', 'module.exports = window.React;\n');
 await build({
   entryPoints: ['src/index.ts'], bundle: true, format: 'iife', globalName: 'AsappDS', outfile: 'dist/asapp-ds.iife.js',
   alias: { react: './dist/shim/react.cjs' }, jsx: 'transform', target: 'es2019', minify: false,
-  banner: { js: '/* @ds-bundle: {"format":4,"namespace":"AsappDS","components":[' + ['Button','GoButton','BottomButton','NumberChoice','Chip','TextField','Checkbox','Radio','AppBar','Card','ListItem','Dialog','Banner','Tabs','Divider','ProgressCircular','Menu','Message','Avatar','Notification','Icon'].map((n) => `{"name":"${n}"}`).join(',') + ']} */' },
+  banner: { js: '/* @ds-bundle: {"format":4,"namespace":"AsappDS","components":[' + ['Button','GoButton','BottomButton','NumberChoice','Chip','TextField','Checkbox','Radio','AppBar','Card','ListItem','Dialog','Banner','Tabs','Divider','ProgressCircular','Menu','Message','Avatar','Notification','Icon','Logo'].map((n) => `{"name":"${n}"}`).join(',') + ']} */' },
   footer: { js: 'window.AsappDS = AsappDS;' },
 });
 copyFileSync('src/tokens.css', 'dist/tokens.css');

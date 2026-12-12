@@ -1,7 +1,7 @@
 {
   "name": "@asapp/design-system",
   "version": "0.1.0",
-  "description": "Asapp Security Application design system: tokens and React components from the Figma library.",
+  "description": "Security Asapp design system: tokens, logos and React components from the Figma library.",
   "license": "UNLICENSED",
   "private": true,
   "type": "module",

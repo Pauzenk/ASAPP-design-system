@@ -12,6 +12,7 @@
 const h = React.createElement, D = AsappDS;
 const box = (...k) => h('div', { className: 'c' }, ...k);
 ReactDOM.createRoot(document.getElementById('r')).render(h('div', { className: 'g' },
+  box(h(D.Logo, { width: 180 }), h('div', { style: { background: 'var(--primary-500)', padding: 12 } }, h(D.Logo, { variant: 'reversed', width: 140 })), h(D.Logo, { mark: true, width: 56 })),
   box(h(D.Button, null, 'Confirm'), h(D.Button, { variant: 'outlined', icon: 'add' }, 'Add'), h(D.Button, { variant: 'text' }, 'Cancel')),
   box(h(D.GoButton, { label: 'Next' }), h(D.GoButton, { label: 'Next', state: 'inactive' }), h(D.GoButton, { label: 'Add', state: 'plus' }), h(D.GoButton, { label: 'Arrived', state: 'arrived' })),
   box(h(D.BottomButton, null, 'Request a guard')),

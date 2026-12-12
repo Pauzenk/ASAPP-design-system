@@ -1,6 +1,6 @@
-# Asapp design system
+# Security Asapp design system
 
-Tokens and React components for **Asapp Security Application**, taken from the Figma library *Asapp Security Application* (Components page). The browsable version lives in the Claude Design System artifact "Asapp".
+Tokens, logos and React components for **Security Asapp**, taken from the Figma library *Asapp Security Application* (Components page). The browsable version lives in the Claude Design System artifact "Security Asapp".
 
 ## What's inside
 
@@ -11,6 +11,8 @@ Tokens and React components for **Asapp Security Application**, taken from the F
 | `src/styles.css` | Component styles, written only against the tokens. Imports Maven Pro from Google Fonts. |
 | `src/components/` | 21 React components in TypeScript. |
 | `scripts/build.mjs` | Builds `dist/index.js` (ES module for apps) and `dist/asapp-ds.iife.js` (the classic script used by the artifact, `window.AsappDS`). |
+| `assets/logos/` | The approved logo (approved 17/11/2026) as SVG: full logo and A mark, each in colour, reversed, mono navy and mono white. |
+| `assets/patterns/` | The topographic brand pattern as 420px PNG tiles, blue and navy. |
 | `demo/index.html` | Every component on one page. |
 
 ## Use it
@@ -51,8 +53,19 @@ Change a value in `tokens/tokens.json`, then run `npm run build`.
 | Progress Indicators | `ProgressCircular` |
 | Elements | `Message`, `Avatar`, `Notification` |
 | Icons | `Icon` (Material icons used by the kit) |
+| Brand | `Logo` (full logo or A mark, four colourways) |
+
+## Logo
+
+- Write the name in full: **Security Asapp**. Never "Asapp" on its own, and never shrink "Security" into a tagline.
+- Use the files in `assets/logos/` or `<Logo />`; never retype the logo in a font.
+- Colour on light backgrounds, reversed on navy and dark photos. Below 100px wide, use the A mark (`<Logo mark />`): app icon, favicon, profile pictures.
+- Clear space around the logo is at least the height of the S in "Security".
+- Never stretch, rotate, outline, add shadows, recolour in red or place on busy photos.
 
 ## Rules worth knowing
+
+- Brand colours only. The logo guidelines say orange (#E36D3B) replaces red for alerts.
 
 - `max-accent` orange (#E36D3B) is 3.2:1 on white: use it for fills, borders, icons and large text, not small text.
 - The file's `error` colour is periwinkle (#7F8EBD), not red, so errors always carry words and an icon.
@@ -61,4 +74,4 @@ Change a value in `tokens/tokens.json`, then run `npm run build`.
 
 ## Not imported yet
 
-Figma's Starter plan stopped the connector partway, so the components were rebuilt from the file's variables, styles, layer names and sizes rather than from Figma's generated code. Inner details may differ from the file. Missing: logos, topographic patterns and custom icons (no export), the Headline 1 to 3 values, spacing and radius variables (the file has none; steps are read from component sizes), and Backdrop, Bottom sheet, Nav drawer, Job card, Profile, Map elements, image-top cards, emails and the Store + Social Media page.
+Figma's Starter plan stopped the connector partway, so the components were rebuilt from the file's variables, styles, layer names and sizes rather than from Figma's generated code. Inner details may differ from the file. Missing: custom icons (no export), the pattern as vectors (the SVG is over 400 KB, so it ships as PNG tiles), the Headline 1 to 3 values, spacing and radius variables (the file has none; steps are read from component sizes), and Backdrop, Bottom sheet, Nav drawer, Job card, Profile, Map elements, image-top cards, emails and the Store + Social Media page.
