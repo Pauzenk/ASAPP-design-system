@@ -1,0 +1,48 @@
+/* Asapp — generated from tokens.json */
+:root, [data-theme="light"] {
+  --primary-500: #2C2E3C;
+  --secondary-500: #FFBD8D;
+  --max-accent: #E36D3B;
+  --surface: #FFF7F0;
+  --surface-overlay: #D9D9E3;
+  --outline: #CCCCE0;
+  --on-surface-high: #2C2E3C;
+  --on-surface-medium: #9090A1;
+  --on-surface-disabled: #9A9AAC;
+  --on-primary-high: #FFFFFF;
+  --on-primary-medium: #FFE2CD;
+  --on-primary-disabled: #FFF6EE;
+  --error: #7F8EBD;
+  --state-selected: #8E9ECF;
+  --state-hover-primary: #6200EE;
+  --state-overlay: #000000;
+  --elevation-1: 0 1px 3px #00000033, 0 2px 1px #0000001f, 0 1px 1px #00000024;
+  --elevation-4: 0 2px 4px #2c2e3c33, 0 1px 10px #2c2e3c1f, 0 4px 5px #2c2e3c24;
+  --elevation-8: 0 5px 5px #00000033, 0 3px 14px #0000001f, 0 8px 10px #00000024;
+  --shadow-card: 0 3px 11px #e36d3b12, 0 0 16px #e36d3b40;
+  --shadow-card-4: 0 4px 4px #e36d3b40, 0 8px 24px -4px #e36d3b14;
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+  --font-sans: "Maven Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.logo-type { font-family: var(--font-sans); font-size: 56px; line-height: 56px; font-weight: 900; letter-spacing: 0px; }
+.headline-4 { font-family: var(--font-sans); font-size: 34px; line-height: 42px; font-weight: 700; letter-spacing: 0px; }
+.headline-5 { font-family: var(--font-sans); font-size: 24px; line-height: 28px; font-weight: 500; letter-spacing: 0.18px; }
+.headline-6 { font-family: var(--font-sans); font-size: 20px; line-height: 24px; font-weight: 900; letter-spacing: 0.15px; }
+.subtitle-1 { font-family: var(--font-sans); font-size: 16px; line-height: 20px; font-weight: 700; letter-spacing: 0.15px; }
+.subtitle-2 { font-family: var(--font-sans); font-size: 14px; line-height: 24px; font-weight: 700; letter-spacing: 0px; }
+.body-1 { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 500; letter-spacing: 0.5px; }
+.body-2 { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: 0.25px; }
+.button { font-family: var(--font-sans); font-size: 14px; line-height: 16px; font-weight: 700; letter-spacing: 1.25px; }
+.caption { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.4px; }
+.overline { font-family: var(--font-sans); font-size: 10px; line-height: 16px; font-weight: 700; letter-spacing: 1.5px; }

@@ -1,0 +1,169 @@
+/* Asapp design system — component styles. Load after tokens.css. */
+@import url('https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;500;700;900&display=swap');
+
+.asp-icon { flex: none; display: block; }
+.asp-muted { color: var(--on-surface-medium); }
+
+/* Button — Figma Buttons / Button (40px tall) */
+.asp-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); height: 40px; padding: 0 var(--space-4); border-radius: var(--radius-sm); border: 1px solid transparent; text-transform: uppercase; cursor: pointer; background: none; transition: background .15s, box-shadow .15s; }
+.asp-btn--full { width: 100%; height: 48px; }
+.asp-btn--contained { background: var(--primary-500); color: var(--on-primary-high); }
+.asp-btn--contained:hover { box-shadow: var(--elevation-4); }
+.asp-btn--outlined { border-color: var(--outline); color: var(--primary-500); }
+.asp-btn--outlined:hover, .asp-btn--text:hover { background: rgba(44, 46, 60, .06); }
+.asp-btn--text { color: var(--primary-500); padding: 0 var(--space-2); }
+.asp-btn:disabled { cursor: default; box-shadow: none; }
+.asp-btn--contained:disabled { background: var(--surface-overlay); color: var(--on-surface-disabled); }
+.asp-btn--outlined:disabled, .asp-btn--text:disabled { color: var(--on-surface-disabled); background: none; }
+.asp-btn:focus-visible, .asp-go:focus-visible, .asp-chip:focus-visible, .asp-tab:focus-visible, .asp-iconbtn:focus-visible,
+.asp-bottom:focus-visible, .asp-number:focus-visible, .asp-card.is-interactive:focus-visible, .asp-list.is-interactive:focus-visible, .asp-menu li:focus-visible { outline: 2px solid var(--max-accent); outline-offset: 2px; }
+
+/* Go button — 64px round */
+.asp-go { width: 64px; height: 64px; border-radius: var(--radius-pill); display: inline-grid; place-items: center; border: 0; cursor: pointer; background: var(--max-accent); color: var(--on-primary-high); box-shadow: var(--shadow-card); }
+.asp-go--plus { background: var(--primary-500); }
+.asp-go--arrived { background: var(--primary-500); color: var(--secondary-500); }
+.asp-go--inactive { background: var(--surface-overlay); color: var(--on-surface-disabled); box-shadow: none; cursor: default; }
+
+/* Bottom button — Figma "Bottom button Go" (72px) */
+.asp-bottom { width: 100%; min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: 0 var(--space-2) 0 var(--space-6); border: 0; border-radius: var(--radius-md); text-transform: uppercase; background: var(--surface-overlay); color: var(--on-surface-disabled); cursor: default; }
+.asp-bottom.is-active { background: var(--primary-500); color: var(--on-primary-high); cursor: pointer; }
+.asp-bottom__go { width: 56px; height: 56px; border-radius: var(--radius-pill); display: grid; place-items: center; background: var(--on-surface-disabled); color: var(--on-primary-high); }
+.asp-bottom.is-active .asp-bottom__go { background: var(--max-accent); }
+
+/* Number choice */
+.asp-number { width: 56px; height: 56px; border-radius: var(--radius-pill); border: 1.5px solid var(--outline); background: var(--on-primary-high); color: var(--primary-500); cursor: pointer; }
+.asp-number.is-chosen { width: 64px; height: 64px; border-color: var(--max-accent); background: var(--max-accent); color: var(--on-primary-high); box-shadow: var(--shadow-card); }
+
+/* Chip — 32px pill */
+.asp-chip { display: inline-flex; align-items: center; gap: var(--space-1); height: 32px; padding: 0 var(--space-3); border-radius: var(--radius-pill); border: 1px solid var(--outline); background: transparent; color: var(--on-surface-high); cursor: pointer; }
+.asp-chip .asp-icon { margin-left: calc(var(--space-1) * -1); }
+.asp-chip--selected { background: var(--max-accent); border-color: var(--max-accent); color: var(--on-primary-high); }
+.asp-chip--on-surface { background: var(--surface-overlay); border-color: var(--surface-overlay); }
+.asp-chip--disabled { color: var(--on-surface-disabled); border-color: var(--surface-overlay); cursor: default; }
+
+/* Text field — Figma Text Field (72px with label and helper) */
+.asp-field { display: grid; gap: var(--space-1); width: 100%; max-width: 328px; }
+.asp-field__label { color: var(--on-surface-medium); }
+.asp-field__box { display: flex; align-items: center; height: 48px; padding: 0 var(--space-3); border: 1px solid var(--outline); border-radius: var(--radius-sm); background: var(--on-primary-high); transition: border-color .15s, box-shadow .15s; }
+.asp-field__box:focus-within { border-color: var(--max-accent); box-shadow: 0 0 0 1px var(--max-accent); }
+.asp-field:focus-within .asp-field__label { color: var(--max-accent); }
+.asp-field__input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--on-surface-high); padding: 0; }
+.asp-field__input::placeholder { color: var(--on-surface-disabled); }
+.asp-field__helper { color: var(--on-surface-medium); }
+.asp-field.is-error .asp-field__box { border-color: var(--error); box-shadow: 0 0 0 1px var(--error); }
+.asp-field.is-error .asp-field__label, .asp-field.is-error .asp-field__helper, .asp-field__icon { color: var(--error); }
+.asp-field.is-disabled { opacity: .6; }
+
+/* Checkbox and radio — 24px */
+.asp-check, .asp-radio { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--on-surface-high); cursor: pointer; position: relative; min-height: 40px; }
+.asp-check input, .asp-radio input { position: absolute; opacity: 0; width: 24px; height: 24px; margin: 0; cursor: inherit; }
+.asp-check__box { width: 18px; height: 18px; margin: 3px; border: 2px solid var(--on-surface-medium); border-radius: 2px; display: grid; place-items: center; color: transparent; }
+.asp-check__box svg { width: 14px; height: 14px; }
+.asp-check input:checked + .asp-check__box { background: var(--max-accent); border-color: var(--max-accent); color: var(--on-primary-high); }
+.asp-radio__dot { width: 20px; height: 20px; margin: 2px; border: 2px solid var(--on-surface-medium); border-radius: var(--radius-pill); display: grid; place-items: center; }
+.asp-radio__dot::after { content: ''; width: 10px; height: 10px; border-radius: var(--radius-pill); background: var(--max-accent); transform: scale(0); transition: transform .12s; }
+.asp-radio input:checked + .asp-radio__dot { border-color: var(--max-accent); }
+.asp-radio input:checked + .asp-radio__dot::after { transform: scale(1); }
+.asp-check input:focus-visible + .asp-check__box, .asp-radio input:focus-visible + .asp-radio__dot { outline: 2px solid var(--max-accent); outline-offset: 2px; }
+.asp-check.is-disabled, .asp-radio.is-disabled { color: var(--on-surface-disabled); cursor: default; }
+.asp-check.is-disabled .asp-check__box, .asp-radio.is-disabled .asp-radio__dot { border-color: var(--on-surface-disabled); }
+.asp-check.is-disabled input:checked + .asp-check__box { background: var(--on-surface-disabled); border-color: var(--on-surface-disabled); }
+.asp-radio.is-disabled .asp-radio__dot::after { background: var(--on-surface-disabled); }
+
+/* App bar — 56px regular, 126px extended */
+.asp-appbar { background: var(--primary-500); color: var(--on-primary-high); }
+.asp-appbar.is-raised { box-shadow: var(--elevation-4); }
+.asp-appbar__row { height: 56px; display: flex; align-items: center; gap: var(--space-4); padding: 0 var(--space-4); }
+.asp-appbar__title { margin: 0; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.asp-appbar__actions { color: var(--secondary-500); display: flex; align-items: center; gap: var(--space-2); }
+.asp-appbar--extended { min-height: 126px; }
+.asp-appbar__figure { padding: 0 var(--space-4) var(--space-4) 72px; color: var(--secondary-500); }
+.asp-iconbtn { width: 40px; height: 40px; margin-left: -8px; border: 0; border-radius: var(--radius-pill); background: none; color: inherit; display: grid; place-items: center; cursor: pointer; }
+.asp-iconbtn:hover { background: rgba(255, 255, 255, .1); }
+.asp-iconbtn--dark { margin: -8px -8px 0 0; color: var(--on-surface-medium); }
+.asp-iconbtn--dark:hover { background: rgba(44, 46, 60, .06); }
+
+/* Card */
+.asp-card { display: flex; flex-direction: column; width: 100%; max-width: 344px; text-align: left; font: inherit; color: var(--on-surface-high); background: var(--on-primary-high); border-radius: var(--radius-md); overflow: hidden; border: 1px solid transparent; padding: 0; position: relative; }
+.asp-card--elevated { box-shadow: var(--shadow-card); }
+.asp-card--outlined { border-color: var(--outline); }
+.asp-card.is-interactive { cursor: pointer; transition: box-shadow .15s, background .15s; }
+.asp-card.is-interactive:hover { background: #fafafa; }
+.asp-card.is-interactive:active { background: #f2f2f4; }
+.asp-card.is-selected { border-color: var(--max-accent); }
+.asp-card.is-selected::after { content: ''; position: absolute; inset: 0; background: var(--state-selected); opacity: .08; pointer-events: none; }
+.asp-card.is-dragged { box-shadow: var(--elevation-8); }
+.asp-card.is-disabled { opacity: .5; box-shadow: none; cursor: default; }
+.asp-card__media { aspect-ratio: 16 / 9; background: var(--surface-overlay); }
+.asp-card__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.asp-card__body { display: grid; gap: var(--space-1); padding: var(--space-4); }
+.asp-card__actions { display: flex; gap: var(--space-2); padding: 0 var(--space-2) var(--space-2); }
+
+/* List item — 48/56/64/72/88px */
+.asp-list { display: flex; align-items: center; gap: var(--space-4); width: 100%; min-height: 48px; padding: var(--space-2) var(--space-4); text-align: left; font: inherit; color: var(--on-surface-high); background: transparent; border: 0; }
+.asp-list--2 { min-height: 64px; }
+.asp-list--3 { min-height: 88px; align-items: flex-start; padding-top: var(--space-4); }
+.asp-list.is-interactive { cursor: pointer; }
+.asp-list.is-interactive:hover { background: rgba(44, 46, 60, .04); }
+.asp-list.is-interactive:active { background: var(--surface-overlay); }
+.asp-list__lead { flex: none; display: grid; place-items: center; color: var(--on-surface-medium); }
+.asp-list__text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.asp-list--3 .asp-list__sec { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.asp-list__trail { flex: none; display: flex; align-items: center; }
+
+/* Dialog — 280px */
+.asp-dialog { width: 280px; max-width: calc(100vw - 32px); background: var(--on-primary-high); color: var(--on-surface-high); border-radius: var(--radius-sm); box-shadow: var(--shadow-card-4); padding: var(--space-6) var(--space-6) var(--space-2); }
+.asp-dialog.has-icon { text-align: center; }
+.asp-dialog__icon { display: inline-grid; place-items: center; color: var(--max-accent); margin-bottom: var(--space-4); }
+.asp-dialog__title { margin: 0 0 var(--space-4); }
+.asp-dialog__body { color: var(--on-surface-medium); }
+.asp-dialog__actions { display: flex; justify-content: flex-end; gap: var(--space-2); margin: var(--space-6) calc(var(--space-4) * -1) 0 0; }
+.asp-scrim { position: fixed; inset: 0; background: rgba(44, 46, 60, .32); display: grid; place-items: center; z-index: 50; }
+
+/* Banner — one-line 54px, two-line 112px */
+.asp-banner { width: 100%; max-width: 360px; background: var(--on-primary-medium); border: 1px solid var(--secondary-500); border-radius: var(--radius-md); padding: var(--space-3); color: var(--on-surface-high); }
+.asp-banner__row { display: flex; gap: var(--space-3); align-items: flex-start; }
+.asp-banner__icon { color: var(--max-accent); margin-top: 1px; }
+.asp-banner__media { flex: none; width: 40px; height: 40px; border-radius: var(--radius-pill); overflow: hidden; background: var(--secondary-500); }
+.asp-banner__actions { display: flex; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-2); }
+
+/* Tabs — segmented, 46px */
+.asp-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); height: 46px; padding: 3px; border-radius: var(--radius-md); background: var(--surface-overlay); max-width: 350px; }
+.asp-tab { border: 0; border-radius: 6px; background: transparent; color: var(--on-surface-medium); text-transform: uppercase; cursor: pointer; }
+.asp-tab.is-on { background: var(--primary-500); color: var(--on-primary-high); box-shadow: var(--elevation-1); }
+
+/* Divider */
+.asp-divider { border: 0; border-top: 1px solid var(--outline); margin: var(--space-2) 0; width: 100%; }
+.asp-divider-label { display: flex; align-items: center; gap: var(--space-3); color: var(--on-surface-medium); }
+.asp-divider-label span { flex: 1; height: 1px; background: var(--outline); }
+.asp-divider-label b { font-weight: 500; }
+
+/* Progress */
+.asp-progress { animation: asp-spin 1.1s linear infinite; }
+.asp-progress__track { stroke: var(--on-primary-medium); }
+.asp-progress__bar { stroke: var(--max-accent); }
+@keyframes asp-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .asp-progress { animation-duration: 4s; } }
+
+/* Menu */
+.asp-menu { list-style: none; margin: 0; padding: var(--space-2) 0; min-width: 128px; max-width: 280px; background: var(--on-primary-high); border-radius: var(--radius-sm); box-shadow: var(--elevation-8); color: var(--on-surface-high); }
+.asp-menu li { padding: 0 var(--space-4); height: 48px; display: flex; align-items: center; cursor: pointer; }
+.asp-menu li:hover { background: rgba(44, 46, 60, .06); }
+.asp-menu li.is-on { background: var(--on-primary-medium); }
+
+/* Message bubbles */
+.asp-msg { display: grid; gap: var(--space-1); max-width: 282px; }
+.asp-msg--right { margin-left: auto; justify-items: end; }
+.asp-msg__bubble { padding: var(--space-3) var(--space-4); border-radius: var(--radius-lg); }
+.asp-msg--left .asp-msg__bubble { background: var(--on-primary-high); color: var(--on-surface-high); border-bottom-left-radius: var(--radius-sm); box-shadow: var(--elevation-1); }
+.asp-msg--right .asp-msg__bubble { background: var(--primary-500); color: var(--on-primary-high); border-bottom-right-radius: var(--radius-sm); }
+
+/* Avatar */
+.asp-avatar { display: inline-grid; place-items: center; border-radius: var(--radius-pill); background: var(--secondary-500); color: var(--primary-500); overflow: hidden; flex: none; }
+.asp-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Notification */
+.asp-notif { display: flex; gap: var(--space-3); align-items: flex-start; max-width: 383px; padding: var(--space-4); background: var(--on-primary-high); border-radius: var(--radius-md); box-shadow: var(--shadow-card); color: var(--on-surface-high); }
+.asp-notif__icon { flex: none; width: 40px; height: 40px; border-radius: var(--radius-pill); background: var(--on-primary-medium); color: var(--max-accent); display: grid; place-items: center; }
+.asp-notif__text { flex: 1; display: grid; gap: 2px; }
+.overline { text-transform: uppercase; }

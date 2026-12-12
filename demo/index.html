@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Asapp components</title>
+<!-- Run `npm run build` first. -->
+<link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/styles.css">
+<style>body{margin:0;background:var(--surface);font-family:var(--font-sans);color:var(--on-surface-high);padding:24px}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:24px}.c{display:flex;flex-wrap:wrap;gap:12px;align-items:center}</style>
+</head><body><div id="r"></div>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="../dist/asapp-ds.iife.js"></script>
+<script>
+const h = React.createElement, D = AsappDS;
+const box = (...k) => h('div', { className: 'c' }, ...k);
+ReactDOM.createRoot(document.getElementById('r')).render(h('div', { className: 'g' },
+  box(h(D.Button, null, 'Confirm'), h(D.Button, { variant: 'outlined', icon: 'add' }, 'Add'), h(D.Button, { variant: 'text' }, 'Cancel')),
+  box(h(D.GoButton, { label: 'Next' }), h(D.GoButton, { label: 'Next', state: 'inactive' }), h(D.GoButton, { label: 'Add', state: 'plus' }), h(D.GoButton, { label: 'Arrived', state: 'arrived' })),
+  box(h(D.BottomButton, null, 'Request a guard')),
+  box(h(D.Chip, null, 'Outlined'), h(D.Chip, { state: 'selected', icon: 'check' }, 'Selected'), h(D.Chip, { state: 'disabled' }, 'Disabled')),
+  box(h(D.TextField, { label: 'Phone number', helper: 'We send a code by SMS' }), h(D.TextField, { label: 'Phone number', defaultValue: '+33 6 12', error: 'This number is incomplete' })),
+  box(h(D.Checkbox, { label: 'Remember me', defaultChecked: true }), h(D.Radio, { name: 'p', label: 'Debit card', defaultChecked: true }), h(D.Radio, { name: 'p', label: 'Direct debit' })),
+  h('div', null, h(D.AppBar, { title: "Tomorrow's needs", actions: 'Mon 28 Apr' })),
+  box(h(D.Card, { overline: 'Mission', title: 'Night patrol', body: 'Warehouse 4, 22:00 to 06:00', actions: h(D.Button, { variant: 'text' }, 'Details') })),
+  h('div', { style: { background: '#fff' } }, h(D.ListItem, { primary: 'Marc Durand', secondary: 'Agent, on duty', leading: h(D.Avatar, { name: 'Marc Durand' }), trailing: h(D.Icon, { name: 'chevron-right' }) }), h(D.Divider, { label: 'or' })),
+  box(h(D.Dialog, { title: 'Cancel the mission?', actions: [h(D.Button, { variant: 'text', key: 1 }, 'Keep'), h(D.Button, { variant: 'text', key: 2 }, 'Cancel it')] }, 'The guard is told at once.')),
+  box(h(D.Banner, { icon: 'info' }, 'This is not a final order.'), h(D.Tabs, { options: ['Direct debit', 'Debit card'] })),
+  box(h(D.ProgressCircular), h(D.Menu, { items: ['Paris', 'Lyon', 'Marseille'], selected: 'Lyon' }), h(D.Notification, { title: 'Guard arrived' }, 'Marc is at the entrance.'))
+));
+</script></body></html>
