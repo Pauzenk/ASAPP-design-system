@@ -12,7 +12,7 @@ import { intervention } from './flows/intervention';
 const FLOWS: FlowDef[] = [signin, companySignup, employeeSignup, intervention, securityIntervention];
 
 /** Targets in flows that are not built yet: they show a placeholder. */
-const PENDING = ['Contact us', 'Security Tuto1', 'Terms and conditions', 'Company menu', 'Security menu', 'Security messages', 'Thank you Security last screen', 'Mission cancelled by Secuurity', 'Allert your community'].map(notBuilt);
+const PENDING = ['Contact us', 'Security Tuto1', 'Terms and conditions', 'Company menu', 'Security menu', 'Security profile', 'Allert your community'].map(notBuilt);
 
 const ALL: Record<string, ScreenDef> = {};
 for (const f of FLOWS) for (const s of f.screens) ALL[s.id] = s;

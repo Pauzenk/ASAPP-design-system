@@ -1,31 +1,40 @@
 import React from 'react';
-import { Button, Icon, Chip, RouteCard, PatternSurface, Logo, InfoGrid, InfoField } from '../../../src';
-import { FlowDef, Nav, BottomBar, MapView, MainHead, BottomSheet, Screen, NextRing } from '../kit';
+import { Button, Icon, Chip, RouteCard, PatternSurface, Logo, InfoGrid, InfoField, Message, TextField } from '../../../src';
+import { FlowDef, Nav, BottomBar, MapView, MainHead, BottomSheet, Screen, NextRing, Splash } from '../kit';
 
 const PINS: [number, number][] = [[38, 278], [230, 265], [338, 360], [110, 433], [253, 520], [366, 553], [68, 633], [28, 758], [321, 748]];
 
 /** Dark header of the security main screen: menu, logo and the Demo switch. */
-function SecHead({ nav }: { nav: Nav }) {
+function SecHead({ nav, blue }: { nav: Nav; blue?: boolean }) {
   return (
-    <PatternSurface tone="navy" className="proto-sechead">
+    <PatternSurface tone="navy" className={'proto-sechead' + (blue ? ' is-blue' : '')}>
       <button type="button" className="proto-iconbtn is-light" aria-label="Menu" onClick={() => nav.go('todo-security-menu')}><Icon name="menu" /></button>
       <Logo variant="reversed" width={96} />
-      <button type="button" className="proto-sechead__demo subtitle-1" onClick={() => nav.go('security-call')}>Demo</button>
+      <button type="button" className="proto-sechead__demo subtitle-1" onClick={() => nav.go('security-call-notification')}>Demo</button>
     </PatternSurface>
   );
 }
 
 /** Figma "Main screen Security Black" (+ "Black Card"): map of clients; tap a pin to see the client card. */
-function SecMain({ nav, card }: { nav: Nav; card?: boolean }) {
+function SecMain({ nav, card, inactive, notify }: { nav: Nav; card?: boolean; inactive?: boolean; notify?: boolean }) {
   const [open, setOpen] = React.useState(!!card);
   return (
     <div className="proto-secmain">
       <MapView>
-        {PINS.map(([x, y], i) => <button key={i} type="button" className="proto-pin is-btn" style={{ left: x, top: y }} aria-label="Client" onClick={() => setOpen(true)} />)}
+        {inactive ? null : PINS.map(([x, y], i) => <button key={i} type="button" className="proto-pin is-btn" style={{ left: x, top: y }} aria-label="Client" onClick={() => setOpen(true)} />)}
         {open ? <span className="proto-pin is-guard" style={{ left: 110, top: 433 }} /> : null}
         <span className="proto-pin is-guard is-shield" style={{ left: 205, top: 455 }}><Icon name="shield" size={16} /></span>
       </MapView>
-      <SecHead nav={nav} />
+      <SecHead nav={nav} blue={inactive} />
+      {notify ? (
+        <div className="proto-notif" role="alertdialog" aria-label="ASAPP call from Irish Pub">
+          <div className="proto-notif__head"><span className="proto-notif__icon"><Logo mark width={22} /></span><div><div className="subtitle-1 asp-accent">ASAPP call from Irish Pub</div><div className="body-2">0.7 miles</div></div></div>
+          <div className="proto-notif__actions">
+            <Button variant="text" icon="close" onClick={() => nav.go('security-main')}>Decline</Button>
+            <Button variant="text" icon="check" onClick={() => nav.go('security-call')}>Accept</Button>
+          </div>
+        </div>
+      ) : null}
       {open ? (
         <div className="proto-guard proto-clientcard" role="dialog" aria-label="Irish Pub">
           <div className="proto-guard__photo"><img src="img/pub-card.png" alt="" /></div>
@@ -36,7 +45,9 @@ function SecMain({ nav, card }: { nav: Nav; card?: boolean }) {
         </div>
       ) : null}
       <div className="proto-secmain__bar">
-        <Button variant="contained" icon="error-outline" onClick={() => nav.go('todo-allert-your-community')}>Asapp alert</Button>
+        {inactive ? (
+          <BottomBar><Button variant="text" onClick={() => nav.go('todo-allert-your-community')}>Asapp alert</Button><Button variant="contained" onClick={() => nav.go('todo-security-profile')}>Activate account</Button></BottomBar>
+        ) : <Button variant="contained" icon="error-outline" onClick={() => nav.go('todo-allert-your-community')}>Asapp alert</Button>}
       </div>
     </div>
   );
@@ -94,7 +105,7 @@ function Confirming({ nav }: { nav: Nav }) {
 }
 
 /** Figma "Security Navigation": turn-by-turn card, client card and Arrived on site. */
-function Navigation({ nav }: { nav: Nav }) {
+function Navigation({ nav, notify }: { nav: Nav; notify?: boolean }) {
   return (
     <div className="proto-coming">
       <MapView>
@@ -103,20 +114,29 @@ function Navigation({ nav }: { nav: Nav }) {
         <span className="proto-pin" style={{ left: 262, top: 297 }} />
         <span className="proto-pin is-guard is-shield" style={{ left: 196, top: 470 }}><Icon name="shield" size={16} /></span>
       </MapView>
-      <div className="proto-coming__top proto-turn"><RouteCard title="Turn left in 200 m" subtitle="Arrival in 800m · 19:35" /></div>
+      {notify ? (
+        <div className="proto-notif" role="alertdialog" aria-label="Message Irish Pub">
+          <div className="proto-notif__head"><img className="proto-notif__icon" src="img/client-helene.png" alt="" /><div><div className="subtitle-1 asp-accent">Message Irish Pub</div><div className="body-2 proto-ellipsis">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</div></div></div>
+          <div className="proto-notif__actions is-end"><Button variant="text" onClick={() => nav.go('security-messages')}>Answer <Icon name="arrow-forward" size={18} /></Button></div>
+        </div>
+      ) : (
+        <button type="button" className="proto-coming__top proto-turn proto-routebtn" aria-label="New message (demo)" onClick={() => nav.go('security-message-notification')}>
+          <RouteCard title="Turn left in 200 m" subtitle="Arrival in 800m · 19:35" />
+        </button>
+      )}
       <div className="proto-clientrow">
         <div className="proto-clientrow__who">
           <img src="img/client-helene.png" alt="" />
           <div><button type="button" className="proto-linkbtn headline-6 asp-accent" onClick={() => nav.go('security-access')}>Helene Gomez</button><div className="body-2">497 Evergreen Rd. Roseville</div></div>
         </div>
         <div className="proto-guard__actions">
-          <Chip icon="check" onClick={() => nav.go('todo-security-messages')}>Send a message</Chip>
+          <Chip icon="check" onClick={() => nav.go('security-messages')}>Send a message</Chip>
           <Chip state="selected" icon="check" onClick={() => { location.href = 'tel:+440000000000'; }}>Call</Chip>
         </div>
       </div>
       <div className="proto-secmain__bar">
         <BottomBar>
-          <Button variant="text" onClick={() => nav.go('todo-mission-cancelled-by-secuurity')}>Cancel</Button>
+          <Button variant="text" onClick={() => nav.go('security-cancelled')}>Cancel</Button>
           <Button variant="contained" icon="verified-user" onClick={() => nav.go('security-arrived')}>Arrived on site</Button>
         </BottomBar>
       </div>
@@ -169,7 +189,7 @@ function AccessInfo({ nav }: { nav: Nav }) {
         <h2 className="subtitle-1 asp-accent">Acces Information</h2>
         <p className="body-2">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nec senectus odio sit purus ut dictum eget nunc. Nunc, nulla interdum ornare diam. Feugiat pretium sed semper nunc, sed dolor ut blandit tortor.</p>
       </div>
-      <BottomBar><Button variant="text" onClick={() => nav.go('todo-security-messages')}>Send a message</Button><a className="asp-btn asp-btn--contained button" href="tel:+440000000000">Call</a></BottomBar>
+      <BottomBar><Button variant="text" onClick={() => nav.go('security-messages')}>Send a message</Button><a className="asp-btn asp-btn--contained button" href="tel:+440000000000">Call</a></BottomBar>
     </div>
   );
 }
@@ -207,6 +227,37 @@ function OnMission({ nav, sheet }: { nav: Nav; sheet?: boolean }) {
   );
 }
 
+/** Figma "Security messages": chat with the client; sending adds your message. */
+function SecMessages({ nav }: { nav: Nav }) {
+  const [list, setList] = React.useState([
+    { side: 'left' as const, text: 'Lorem ipsum dolor sit amet, consect adipiscing elit. Scelerisque nunc bibendum nulla.', time: '19:45' },
+    { side: 'right' as const, text: 'Lorem ipsum dolor sit amet, consectetur.', time: '19:45' },
+  ]);
+  const [draft, setDraft] = React.useState('');
+  const send = () => {
+    if (!draft.trim()) return;
+    const d = new Date();
+    setList([...list, { side: 'right', text: draft.trim(), time: d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0') }]);
+    setDraft('');
+  };
+  return (
+    <div className="proto-chat">
+      <header className="proto-chat__head">
+        <div className="proto-chat__bar">
+          <button type="button" className="proto-iconbtn is-light" aria-label="Back" onClick={nav.back}><Icon name="arrow-back" /></button>
+          <a className="proto-iconbtn is-light" aria-label="Call Helene" href="tel:+440000000000"><Icon name="phone" /></a>
+        </div>
+        <div className="proto-chat__who"><img src="img/client-helene-big.png" alt="" /><span className="headline-6">Helene Gomez</span></div>
+      </header>
+      <div className="proto-chat__list">{list.map((m, i) => <Message key={i} side={m.side} time={m.time}>{m.text}</Message>)}</div>
+      <form className="proto-chat__input" onSubmit={(e) => { e.preventDefault(); send(); }}>
+        <TextField variant="outlined" placeholder="Type your message.." value={draft} onChange={setDraft}
+          trailing={<button type="submit" className="proto-iconbtn" aria-label="Send"><Icon name="send" /></button>} />
+      </form>
+    </div>
+  );
+}
+
 /** Figma "Security Report": one page, the arrow wakes up once the description is written. */
 function SecReport({ nav }: { nav: Nav }) {
   const [text, setText] = React.useState('');
@@ -229,7 +280,7 @@ function SecReport({ nav }: { nav: Nav }) {
       </div>
       <p className="body-2">Please leave a full description of the incident in order to complete your mission.</p>
       <textarea className="proto-textarea body-1" placeholder="Your report..." rows={5} aria-label="Your report" value={text} onChange={(e) => setText(e.target.value)} />
-      <div className="proto-ringrow"><NextRing step={1} of={1} disabled={!text.trim()} onClick={() => nav.go('todo-thank-you-security-last-screen')} /></div>
+      <div className="proto-ringrow"><NextRing step={1} of={1} disabled={!text.trim()} onClick={() => nav.go('security-thanks')} /></div>
     </Screen>
   );
 }
@@ -238,8 +289,10 @@ export const securityIntervention: FlowDef = {
   id: 'security-intervention',
   title: 'Intervention for security',
   screens: [
+    { id: 'security-not-active', title: 'Main screen Security Non Active', node: '2363:53530', render: (nav) => <SecMain nav={nav} inactive /> },
     { id: 'security-main', title: 'Main screen Security Black', node: '2363:52787', render: (nav) => <SecMain nav={nav} /> },
     { id: 'security-main-card', title: 'Main screen Security Black Card', node: '2363:52833', render: (nav) => <SecMain nav={nav} card /> },
+    { id: 'security-call-notification', title: 'Call notification', node: '2363:41673', render: (nav) => <SecMain nav={nav} notify /> },
     { id: 'security-call', title: 'Call Full Screen Security', node: '2363:41676', render: (nav) => <IncomingCall nav={nav} /> },
     { id: 'security-confirming', title: 'Call comfirmation', node: '2363:51252', render: (nav) => <Confirming nav={nav} /> },
     {
@@ -253,6 +306,28 @@ export const securityIntervention: FlowDef = {
       ),
     },
     { id: 'security-navigation', title: 'Security Navigation', node: '2363:51269', render: (nav) => <Navigation nav={nav} /> },
+    { id: 'security-message-notification', title: 'Message notification while moving', node: '2363:51287', render: (nav) => <Navigation nav={nav} notify /> },
+    { id: 'security-messages', title: 'Security messages', node: '2363:51317', render: (nav) => <SecMessages nav={nav} /> },
+    {
+      id: 'security-hurry', title: 'Alert: agent doesn’t mouve', node: '2363:47602',
+      render: (nav) => <Splash title="You have to hurry!" actions={[<Button key="a" variant="text" onClick={() => nav.go('security-cancelled')}>I can’t continue</Button>, <Button key="b" variant="contained" onClick={() => nav.go('security-navigation')}>I got it</Button>]}>
+        We are detected that you are stocked on one place. Please, continue your movement or we wil cancel the mission in two minutes</Splash>,
+    },
+    {
+      id: 'security-cancelled', title: 'Mission cancelled by Secuurity', node: '2363:47586',
+      render: (nav) => <Splash title="Mission cancelled" actions={[<Button key="a" variant="text" onClick={() => nav.go('security-navigation')}>Change my mind</Button>, <Button key="b" variant="contained" onClick={() => nav.go('security-main')}>I got it</Button>]}>
+        It's a shame you cannot make it.<br />We are calling another Security Guard.</Splash>,
+    },
+    {
+      id: 'security-cancelled-client', title: 'Mission cancelled by client before agent starts', node: '2363:47594',
+      render: (nav) => <Splash title="Mission cancelled" actions={<Button variant="contained" onClick={() => nav.go('security-main')}>I got it</Button>}>
+        Sorry, this mission was canceled by the client. Please stay alert we might steel need your help</Splash>,
+    },
+    {
+      id: 'security-on-hold', title: 'Mission on hold', node: '2363:51335',
+      render: (nav) => <Splash title="Mission on hold" actions={<Button variant="contained" onClick={() => nav.go('security-main')}>I got it</Button>}>
+        Another guard is on site.<br />Please stay alert we might need your help.</Splash>,
+    },
     { id: 'security-access', title: 'Access information for Security', node: '2363:51343', render: (nav) => <AccessInfo nav={nav} /> },
     {
       id: 'security-arrived', title: 'Security Arrived', node: '2363:52127',
@@ -268,11 +343,22 @@ export const securityIntervention: FlowDef = {
     {
       id: 'security-job-completed', title: 'Job completed for Security', node: '2363:52154',
       render: (nav) => (
-        <ClientSplash nav={nav} title={<>Helene completed<br />the mission</>} actions={<Button variant="contained" onClick={() => nav.go('security-report')}>Got it</Button>}>
+        <ClientSplash nav={nav} title={<>Helene completed<br />the mission</>} actions={<Button variant="contained" onClick={() => nav.go('security-evidence')}>Got it</Button>}>
           Please, confirm everyone is safe.
         </ClientSplash>
       ),
     },
+    {
+      id: 'security-evidence', title: 'Security : Envoie audio et video', node: '2363:55728',
+      render: (nav) => <Splash title="Sending evidence.." actions={[<span key="s" className="proto-spinner" role="status" aria-label="Uploading" />, <Button key="b" variant="contained" onClick={() => nav.go('security-report')}>I got it</Button>]}>
+        The intervention can’t be finished without upload. Please don’t close the application and wait for uploading.<br />Audio.zip (340 mb)</Splash>,
+    },
     { id: 'security-report', title: 'Security Report', node: '2363:52195', render: (nav) => <SecReport nav={nav} /> },
+    {
+      id: 'security-thanks', title: 'Thank you Security last screen', node: '2363:47560',
+      render: (nav) => <Splash title="Thank You!" actions={<Button variant="contained" onClick={() => nav.go('security-main')}>Finish</Button>}>
+        <span className="proto-stats subtitle-2"><span><Icon name="place-outline" size={22} />8 min</span><span><Icon name="schedule" size={22} />1h20m</span><span><Icon name="credit-card" size={22} />£ 30/h</span></span>
+        Your report has been submitted. You can find it in your menu and add details at anytime.</Splash>,
+    },
   ],
 };
