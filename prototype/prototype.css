@@ -252,3 +252,25 @@ a.asp-btn { text-decoration: none; }
 .proto-ncard header > div { min-width: 0; }
 .proto-ncard header .subtitle-1 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .proto-history .asp-job header img { width: 40px; height: 40px; border-radius: 6px; object-fit: cover; }
+
+/* Flow 11: security identity, SIA, payment info */
+.proto-secinfo { margin-top: 48px; }
+.proto-secinfo p { margin: 0 0 16px; }
+.proto-strong input { font-weight: 700; text-overflow: ellipsis; }
+.proto-siainfo { margin: 16px 0 0; padding-top: 24px; border-top: 1px solid rgba(144, 144, 161, .25); color: var(--on-surface-medium); }
+.proto-siainfo a { color: #7f8ebd; word-break: break-all; text-decoration: none; }
+.proto-camera { height: 100%; display: flex; flex-direction: column; align-items: center; background: #0f0f10; color: #fff; text-align: center; }
+.proto-camera__top { align-self: stretch; height: 96px; background: #000; display: flex; align-items: center; padding: 0 24px; }
+.proto-camera > p { margin: 72px 24px 0; }
+.proto-camera__frame { position: relative; width: 320px; height: 238px; margin-top: 72px; }
+.proto-camera__frame i { position: absolute; width: 80px; height: 60px; border: 0 solid #fff; }
+.proto-camera__frame i:nth-child(1) { top: 0; left: 0; border-width: 2px 0 0 2px; }
+.proto-camera__frame i:nth-child(2) { top: 0; right: 0; border-width: 2px 2px 0 0; }
+.proto-camera__frame i:nth-child(3) { bottom: 0; left: 0; border-width: 0 0 2px 2px; }
+.proto-camera__frame i:nth-child(4) { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
+.proto-camera__modes { margin-top: auto; align-self: stretch; display: flex; justify-content: space-around; padding: 24px 16px; background: #000; font-weight: 700; }
+.proto-camera__modes b { color: #f8c534; }
+.proto-camera__bar { align-self: stretch; display: flex; justify-content: space-around; align-items: center; padding: 8px 32px 56px; background: #000; }
+.proto-camera__gallery { width: 50px; height: 50px; border-radius: 50%; border: 0; background: radial-gradient(circle at 40% 40%, #7fb2e5, #3a6ea5 60%, #c9a24a); cursor: pointer; }
+.proto-camera__shutter { width: 78px; height: 78px; border-radius: 50%; border: 6px solid #333; background: #fff; box-shadow: 0 0 0 2px #555; cursor: pointer; }
+.proto-camera__flip { width: 50px; height: 50px; border-radius: 50%; border: 0; background: #333; color: #fff; display: grid; place-items: center; cursor: pointer; }
