@@ -124,7 +124,7 @@ body { background: #ececf2; color: var(--on-surface-high); font-family: var(--fo
 .proto-title.is-tight { margin-top: 32px; }
 
 /* Map screens */
-.proto-map { position: absolute; inset: 0; background: #ebe6dd url('img/map.svg') center top / 414px 896px no-repeat; }
+.proto-map { position: absolute; inset: 0; background: #ebe6dd url('img/map.jpg') center top / 414px 896px no-repeat; }
 .proto-pin { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--primary-500); box-shadow: 0 0 0 6px rgba(144, 144, 161, .45); }
 .proto-pin.is-guard { background: var(--max-accent); box-shadow: 0 0 0 7px rgba(255, 189, 141, .6); }
 .proto-pin.is-shield { width: 34px; height: 34px; margin: -17px 0 0 -17px; display: grid; place-items: center; background: #9090a1; color: #fff; box-shadow: none; }
@@ -194,3 +194,59 @@ a.asp-btn { text-decoration: none; }
 .proto-bigbtn.is-blue { border-color: #ecebeb; }
 .proto-bigbtn.is-counting { background-clip: padding-box; border-color: transparent; }
 .proto-main__head { box-shadow: 0 6px 14px rgba(44, 46, 60, .06); position: relative; z-index: 1; }
+/* Intervention for security */
+.proto-secmain, .proto-mappanel, .proto-call { height: 100%; position: relative; overflow: hidden; }
+.proto-sechead { position: absolute; left: 0; right: 0; top: 0; height: 330px; display: grid; grid-template-columns: 1fr auto; grid-template-rows: 40px auto; align-content: start; row-gap: 20px; padding: 32px 24px 0 28px; box-sizing: border-box; clip-path: ellipse(95% 100% at 85% 0); color: #fff; z-index: 1; }
+.proto-sechead > .proto-iconbtn { grid-column: 1 / -1; justify-self: start; }
+.proto-sechead > svg { justify-self: start; }
+.proto-sechead__demo { align-self: center; background: none; border: 0; color: #fff; cursor: pointer; font: inherit; }
+.proto-pin.is-btn { border: 0; padding: 0; cursor: pointer; }
+.proto-pin.is-blue { background: #7f8ebd; }
+.proto-secmain__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 90px; background: var(--surface); display: flex; align-items: center; justify-content: center; z-index: 2; }
+.proto-secmain__bar .proto-bottombar { width: 100%; padding: 0 32px; }
+.proto-clientcard { position: absolute; left: 16px; right: 16px; width: auto; bottom: 96px; padding-top: 0; justify-items: center; z-index: 2; }
+.proto-call { background: var(--primary-500); color: #fff; display: flex; flex-direction: column; }
+.proto-call__photo { width: 414px; height: 340px; display: block; flex: none; }
+.proto-call__body { flex: 1; text-align: center; padding: 50px 32px 0; }
+.proto-call__body h1 { margin: 0 0 32px; }
+.proto-call__facts { display: flex; justify-content: center; gap: 20px; }
+.proto-call__facts span { display: inline-flex; align-items: center; gap: 8px; }
+.proto-call__facts svg { color: var(--max-accent); }
+.proto-call__bar .proto-bottombar { padding: 0 32px 32px; }
+.proto-call__bar .asp-btn--text { color: #fff; }
+.proto-call__bar .asp-btn--contained { background: var(--max-accent); white-space: nowrap; }
+.proto-clientcard .proto-iconbtn { color: var(--max-accent); }
+.proto-mappanel .proto-map { bottom: 296px; }
+.proto-mappanel__logo { position: absolute; left: 32px; top: 505px; width: 120px; height: 120px; border-radius: 8px; z-index: 2; }
+.proto-mappanel__panel { position: absolute; left: 0; right: 0; bottom: 0; height: 296px; background: var(--surface); padding: 50px 32px 0; box-sizing: border-box; display: flex; flex-direction: column; }
+.proto-mappanel__panel h1 { margin: 0 0 20px; font-size: 34px; line-height: 40px; }
+.proto-mappanel__panel p { margin: 0; flex: 1; }
+.proto-mappanel__panel .proto-bottombar { padding: 0 0 32px; }
+.proto-route { position: absolute; left: 0; top: 0; width: 414px; height: 896px; pointer-events: none; }
+.proto-route polyline { fill: none; stroke: var(--secondary-500); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.proto-turn .asp-route__icon svg { transform: scaleX(-1); }
+.proto-clientrow { position: absolute; left: 16px; right: 16px; bottom: 105px; background: #fff; border-radius: 16px; box-shadow: var(--shadow-card); padding: 16px 0; z-index: 2; }
+.proto-clientrow__who { display: flex; gap: 16px; align-items: center; padding: 0 16px 4px; }
+.proto-clientrow__who img { width: 40px; height: 40px; border-radius: 6px; }
+.proto-linkbtn { background: none; border: 0; padding: 0; cursor: pointer; text-align: left; font: inherit; }
+.proto-access { height: 100%; display: flex; flex-direction: column; background: var(--surface); }
+.proto-chat__head.is-short { padding-bottom: 16px; }
+.proto-chat__head.is-short h1 { margin: 0; color: #fff; flex: 1; padding-left: 16px; }
+.proto-access__body { flex: 1; overflow: auto; padding: 24px 32px 0; }
+.proto-access__body h2 { margin: 16px 0 12px; }
+.proto-access__body p { margin: 0 0 16px; }
+.proto-access > .proto-bottombar { padding: 16px 32px 32px; }
+.proto-slots { display: flex; gap: 16px; margin-bottom: 8px; overflow: hidden; }
+.proto-slots img, .proto-slot { flex: none; width: 100px; height: 100px; border-radius: 12px; object-fit: cover; box-sizing: border-box; }
+.proto-slot { border: 2px dashed rgba(144, 144, 161, .45); }
+.proto-onmission { text-align: center; }
+.proto-onmission img { width: 120px; height: 120px; border-radius: 8px; }
+.proto-onmission h1 { margin: 16px 0 12px; }
+.proto-onmission p { margin: 0 0 28px; }
+.proto-onmission__rec { display: flex; gap: 28px; justify-content: center; }
+.proto-inaction__img { width: 40px; height: 40px; border-radius: 6px; flex: none; }
+.proto-inaction li > div { flex: 1; }
+.proto-nextring:disabled { opacity: .45; cursor: default; }
+.proto-subbtn { background: none; border: 0; padding: 0; color: inherit; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
+.proto-inaction { list-style: none; margin: 8px 0 0; padding: 0; }
+.proto-inaction li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; }

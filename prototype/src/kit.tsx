@@ -121,10 +121,10 @@ export function BackDisc({ onClick, label = 'Back' }: { onClick: () => void; lab
 }
 
 /** Navy 40px next button with the peach progress arc around it (tutorial screens). */
-export function NextRing({ step, of, onClick }: { step: number; of: number; onClick: () => void }) {
+export function NextRing({ step, of, onClick, disabled }: { step: number; of: number; onClick: () => void; disabled?: boolean }) {
   const r = 27, c = 2 * Math.PI * r, part = c * (step / of);
   return (
-    <button type="button" className="proto-nextring" onClick={onClick} aria-label={step === of ? 'Finish' : 'Next'}>
+    <button type="button" className="proto-nextring" disabled={disabled} onClick={onClick} aria-label={step === of ? 'Finish' : 'Next'}>
       <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
         <circle cx="32" cy="32" r={r} fill="none" stroke="var(--secondary-500)" strokeWidth="2" strokeLinecap="round"
           strokeDasharray={part + ' ' + c} transform="rotate(90 32 32)" />
@@ -203,12 +203,12 @@ export function BackLink({ onClick }: { onClick: () => void }) {
 }
 
 /** Curved patterned header of the main screens (menu, logo or a title). Tone "blue" while an intervention runs. */
-export function MainHead({ onMenu, tone = 'cream', title, subtitle }: { onMenu: () => void; tone?: 'cream' | 'blue'; title?: string; subtitle?: string }) {
+export function MainHead({ onMenu, tone = 'cream', title, subtitle, onSubtitle }: { onMenu: () => void; tone?: 'cream' | 'blue'; title?: string; subtitle?: string; onSubtitle?: () => void }) {
   return (
     <PatternSurface tone="cream" className={'proto-main__head is-' + tone}>
       <button type="button" className="proto-iconbtn" aria-label="Menu" onClick={onMenu}><Icon name="menu" /></button>
       {title ? (
-        <div className="proto-main__title"><div className="headline-6">{title}</div>{subtitle ? <div className="body-1">{subtitle}</div> : null}</div>
+        <div className="proto-main__title"><div className="headline-6">{title}</div>{subtitle ? (onSubtitle ? <button type="button" className="proto-subbtn body-1" onClick={onSubtitle}>{subtitle}</button> : <div className="body-1">{subtitle}</div>) : null}</div>
       ) : <Logo width={96} />}
       <span style={{ width: 40 }} />
     </PatternSurface>
