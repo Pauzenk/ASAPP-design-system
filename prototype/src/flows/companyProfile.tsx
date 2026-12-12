@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button, Icon, TextField, ProfileCard, JobCard, InfoField, PatternSurface, PhotoStrip } from '../../../src';
+import { Button, Icon, TextField, ProfileCard, JobCard, InfoField, PatternSurface } from '../../../src';
 import { FlowDef, Nav, BottomBar, BottomSheet, PhoneNumberFields } from '../kit';
 
 /** Cream page with a back arrow and a title (Figma "Top / Back + title"). */
@@ -252,6 +252,18 @@ function CompanyInfo({ nav, full }: { nav: Nav; full?: boolean }) {
   );
 }
 
+/** Photos, then the upload tile, then empty dashed tiles up to `slots`. */
+function Slots({ photos, slots, onAdd }: { photos: string[]; slots: number; onAdd: () => void }) {
+  const empty = Math.max(0, slots - photos.length - 1);
+  return (
+    <div className="asp-photos proto-slots-edit">
+      {photos.map((src, i) => <img key={i} src={src} alt="" />)}
+      <button type="button" className="asp-photos__add" onClick={onAdd} aria-label="Add photo"><Icon name="add-photo" /></button>
+      {Array.from({ length: empty }, (_, i) => <span key={i} className="proto-slot" aria-hidden="true" />)}
+    </div>
+  );
+}
+
 /** Figma "Acces Info Company" (+ "Compleet"): photos and notes that guards see on arrival. */
 function AccessEdit({ nav, done }: { nav: Nav; done?: boolean }) {
   const [front, setFront] = React.useState(done ? ['img/access-1.jpg', 'img/access-2.jpg', 'img/access-3.jpg'] : []);
@@ -264,17 +276,21 @@ function AccessEdit({ nav, done }: { nav: Nav; done?: boolean }) {
     i.click();
   };
   return (
-    <Page nav={nav} title="Acces Information" bottom={<BottomBar align="end"><Button variant="contained" onClick={nav.back}>Save changes</Button></BottomBar>}>
+    <Page nav={nav} title="Acces Information">
       <h2 className="subtitle-1 asp-accent proto-page__h">Acces Photos</h2>
+      <p className="body-2">Please share visuals that will help our security officer locate you. (We only share in case of emergency).</p>
       <p className="body-2">Front entrance, street, best access in case of emergency:</p>
-      <PhotoStrip photos={front} onAdd={pick(setFront)} />
+      <Slots photos={front} slots={3} onAdd={pick(setFront)} />
       <h2 className="subtitle-1 asp-accent proto-page__h">Your picture or picture of your main staff</h2>
-      <PhotoStrip photos={staff} onAdd={pick(setStaff)} />
-      <h2 className="subtitle-1 asp-accent proto-page__h">Company logo</h2>
-      <PhotoStrip photos={logo} onAdd={pick(setLogo)} />
+      <p className="body-2">(We need to recognise you):</p>
+      <Slots photos={staff} slots={3} onAdd={pick(setStaff)} />
+      <h2 className="subtitle-1 asp-accent proto-page__h">Your company logo</h2>
+      <Slots photos={logo} slots={1} onAdd={pick(setLogo)} />
       <h2 className="subtitle-1 asp-accent proto-page__h">Acces Information</h2>
-      <textarea className="proto-textarea body-1" rows={5} placeholder="Door codes, where to park, who to ask for..." aria-label="Acces information"
-        defaultValue={done ? 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nec senectus odio sit purus ut dictum eget nunc. Nunc, nulla interdum ornare diam. Feugiat pretium sed semper nunc, sed dolor ut blandit tortor.' : ''} />
+      <p className="body-2">Describe your regular security issues and how our operatives can provide the best response:</p>
+      <textarea className="proto-textarea body-1" rows={5} aria-label="Acces information"
+        defaultValue={done ? 'Regular security issues and how our operatives can provide the best response' : ''} />
+      <BottomBar align="end"><Button variant="contained" onClick={nav.back}>Save changes</Button></BottomBar>
     </Page>
   );
 }
