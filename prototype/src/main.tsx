@@ -4,12 +4,13 @@ import { Logo } from '../../src';
 import { FlowDef, ScreenDef, Phone, notBuilt } from './kit';
 import { signin } from './flows/signin';
 import { companySignup } from './flows/companySignup';
+import { employeeSignup } from './flows/employeeSignup';
 
 /** Flows in the order of the Figma "UI Design" page. Each PR adds one. */
-const FLOWS: FlowDef[] = [signin, companySignup];
+const FLOWS: FlowDef[] = [signin, companySignup, employeeSignup];
 
 /** Targets in flows that are not built yet: they show a placeholder. */
-const PENDING = ['Main buton screen', 'Company code confirmation', 'Security Tuto1', 'Terms and conditions', 'Company menu', 'Allert your community'].map(notBuilt);
+const PENDING = ['Main buton screen', 'Security Tuto1', 'Terms and conditions', 'Company menu', 'Allert your community'].map(notBuilt);
 
 const ALL: Record<string, ScreenDef> = {};
 for (const f of FLOWS) for (const s of f.screens) ALL[s.id] = s;
