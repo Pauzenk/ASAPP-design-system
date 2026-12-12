@@ -90,3 +90,16 @@ body { background: #ececf2; color: var(--on-surface-high); font-family: var(--fo
 .proto-alertbtn b, .proto-alertbtn span { position: relative; display: block; line-height: 1.2; }
 .proto-alertbtn { align-content: center; }
 .proto-dial { margin-top: 72px; display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border: 1px solid var(--outline); border-radius: 9999px; color: var(--on-surface-high); text-decoration: none; }
+
+/* Top row variants */
+.proto-toprow { height: 126px; margin-top: 24px; padding: 48px 24px 0 32px; box-sizing: border-box; flex: none; display: flex; align-items: flex-start; justify-content: space-between; }
+.proto-backlink { margin-left: -16px; }
+.proto-help { margin: 24px 0 0 8px; }
+
+/* Bottom sheet */
+.proto-sheet { position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column; justify-content: flex-end; }
+.proto-sheet__scrim { position: absolute; inset: 0; background: rgba(44, 46, 60, .5); }
+.proto-sheet__card { position: relative; background: var(--on-primary-high); border-radius: 16px 16px 0 0; padding: 20px 32px 32px; display: grid; gap: 16px; }
+.proto-sheet__handle { justify-self: center; width: 56px; height: 4px; border-radius: 2px; background: var(--outline); margin-bottom: 4px; }
+.proto-sheet__card h2 { margin: 0; }
+.proto-sheet__actions { display: flex; justify-content: flex-end; margin-top: 24px; }
