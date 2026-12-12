@@ -12,7 +12,7 @@ Tokens, logos and React components for **Security Asapp**, taken from the Figma 
 | `src/components/` | 21 React components in TypeScript. |
 | `scripts/build.mjs` | Builds `dist/index.js` (ES module for apps) and `dist/asapp-ds.iife.js` (the classic script used by the artifact, `window.AsappDS`). |
 | `assets/logos/` | The approved logo (approved 17/11/2026) as SVG: full logo and A mark, each in colour, reversed, mono navy and mono white. |
-| `assets/patterns/` | The topographic brand pattern as 420px PNG tiles, blue and navy. |
+| `assets/patterns/` | `topo.svg`: the topographic pattern tile (Figma node 613:0) as a 300px vector, used by `PatternSurface` and `.asp-pattern`. Also the older "Pattern Asapp" blue and navy 420px PNG tiles. |
 | `demo/index.html` | Every component on one page. |
 
 ## Use it
@@ -53,7 +53,7 @@ Change a value in `tokens/tokens.json`, then run `npm run build`.
 | Progress Indicators | `ProgressCircular` |
 | Elements | `Message`, `Avatar`, `Notification` |
 | Icons | `Icon` (Material icons used by the kit) |
-| Brand | `Logo` (full logo or A mark, four colourways) |
+| Brand | `Logo` (full logo or A mark, four colourways), `PatternSurface` (topographic pattern on any size of surface) |
 
 ## Logo
 
@@ -62,6 +62,16 @@ Change a value in `tokens/tokens.json`, then run `npm run build`.
 - Colour on light backgrounds, reversed on navy and dark photos. Below 100px wide, use the A mark (`<Logo mark />`): app icon, favicon, profile pictures.
 - Clear space around the logo is at least the height of the S in "Security".
 - Never stretch, rotate, outline, add shadows, recolour in red or place on busy photos.
+
+## Pattern on big surfaces
+
+The topographic tile repeats at its original 300 × 300px on any surface; it never scales up with the container, so a full-screen hero shows more of the pattern, not bigger lines.
+
+```tsx
+<PatternSurface tone="navy" as="section" style={{ minHeight: '100vh' }}>…</PatternSurface>
+```
+
+or in plain HTML/CSS: `<section class="asp-pattern asp-pattern--cream">`. Tones: `cream` (outline lines on cream), `white`, `navy` (white at 10% on navy) and `peach` (orange at 30% on pale peach). For another colour, set `--asp-pattern-ink`. The tile is applied as a CSS mask, so `topo.svg` must be served from the same origin as the page (bundlers handle this through the `url()` in `styles.css`); to host it elsewhere, set `--asp-pattern-url: url(...)`.
 
 ## Rules worth knowing
 
@@ -74,4 +84,4 @@ Change a value in `tokens/tokens.json`, then run `npm run build`.
 
 ## Not imported yet
 
-Figma's Starter plan stopped the connector partway, so the components were rebuilt from the file's variables, styles, layer names and sizes rather than from Figma's generated code. Inner details may differ from the file. Missing: custom icons (no export), the pattern as vectors (the SVG is over 400 KB, so it ships as PNG tiles), the Headline 1 to 3 values, spacing and radius variables (the file has none; steps are read from component sizes), and Backdrop, Bottom sheet, Nav drawer, Job card, Profile, Map elements, image-top cards, emails and the Store + Social Media page.
+Figma's Starter plan stopped the connector partway, so the components were rebuilt from the file's variables, styles, layer names and sizes rather than from Figma's generated code. Inner details may differ from the file. Missing: custom icons (no export), the "Pattern Asapp" blue and black variants as vectors (over 400 KB each, so they ship as PNG tiles), the Headline 1 to 3 values, spacing and radius variables (the file has none; steps are read from component sizes), and Backdrop, Bottom sheet, Nav drawer, Job card, Profile, Map elements, image-top cards, emails and the Store + Social Media page.

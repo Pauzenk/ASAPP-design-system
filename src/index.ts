@@ -12,3 +12,4 @@ export * from './components/Banner';
 export * from './components/Tabs';
 export * from './components/Misc';
 export * from './components/Logo';
+export * from './components/PatternSurface';

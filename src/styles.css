@@ -167,3 +167,13 @@
 .asp-notif__icon { flex: none; width: 40px; height: 40px; border-radius: var(--radius-pill); background: var(--on-primary-medium); color: var(--max-accent); display: grid; place-items: center; }
 .asp-notif__text { flex: 1; display: grid; gap: 2px; }
 .overline { text-transform: uppercase; }
+
+/* Pattern — the topographic tile from Figma ("Layer 1", node 613:0), repeated at its original 300px size.
+   The tile is a mask, so its lines take any colour: set --asp-pattern-ink, or use a tone class. */
+.asp-pattern { position: relative; isolation: isolate; }
+.asp-pattern::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--asp-pattern-ink, var(--outline));
+  -webkit-mask: var(--asp-pattern-url, url('./patterns/topo.svg')) 0 0 / 300px 300px repeat; mask: var(--asp-pattern-url, url('./patterns/topo.svg')) 0 0 / 300px 300px repeat; }
+.asp-pattern--cream { background-color: var(--surface); --asp-pattern-ink: var(--outline); }
+.asp-pattern--white { background-color: var(--on-primary-high); --asp-pattern-ink: var(--surface-overlay); }
+.asp-pattern--navy { background-color: var(--primary-500); --asp-pattern-ink: rgba(255, 255, 255, .1); color: var(--on-primary-high); }
+.asp-pattern--peach { background-color: var(--on-primary-medium); --asp-pattern-ink: rgba(227, 109, 59, .3); }
