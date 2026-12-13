@@ -1,7 +1,7 @@
 import React from 'react';
 
 export interface PatternSurfaceProps {
-  /** Ground and line colour: cream (default), white, navy or peach. */
+  /** cream (default), white and peach show the beige town; navy shows the navy town. */
   tone?: 'cream' | 'white' | 'navy' | 'peach';
   /** Element to render, e.g. "section" or "header". */
   as?: keyof JSX.IntrinsicElements;
@@ -11,7 +11,7 @@ export interface PatternSurfaceProps {
 }
 
 /**
- * A surface of any size covered with the topographic pattern, repeated at its original 300px tile.
+ * A surface of any size covered with the town pattern, repeated at its fixed 800 x 400 tile.
  * The pattern never scales with the surface; it only repeats. Content sits above it.
  */
 export function PatternSurface({ tone = 'cream', as = 'div', className, style, children }: PatternSurfaceProps) {

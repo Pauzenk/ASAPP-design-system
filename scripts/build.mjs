@@ -17,5 +17,5 @@ await build({
 copyFileSync('src/tokens.css', 'dist/tokens.css');
 copyFileSync('src/styles.css', 'dist/styles.css');
 mkdirSync('dist/patterns', { recursive: true });
-copyFileSync('src/patterns/topo.svg', 'dist/patterns/topo.svg');
+for (const f of ['topo.svg', 'town.svg', 'town-navy.svg']) copyFileSync('src/patterns/' + f, 'dist/patterns/' + f);
 console.log('built dist/');
