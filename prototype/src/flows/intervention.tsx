@@ -1,7 +1,11 @@
 import React from 'react';
 import { Button, Icon, NumberChoice, RouteCard, Chip, Message, TextField, InfoGrid, InfoField, Radio, Avatar } from '../../../src';
 import { PatternSurface } from '../../../src';
-import { FlowDef, Nav, Screen, BottomBar, MainHead, Splash, MapView, BottomSheet, BackDisc, StepDots, NextRing } from '../kit';
+import { FlowDef, Nav, Screen, BottomBar, MainHead, Splash, MapView, MapMe, MapSearch, MapRoute, useHold, BottomSheet, BackDisc, StepDots, NextRing } from '../kit';
+
+/** Where the company is on the map, and the guard's way there along Rupert St, Coventry St and Wardour St. */
+const HOME: [number, number] = [276, 476];
+const ROUTE: [number, number][] = [[20, 395], [84, 565], [290, 523], HOME];
 
 const GUARDS = [
   { name: 'John Wick', sia: 'SIA N° 488950-2345', valid: 'Valid for 2 years', photo: 'img/guard-john.png', eta: 'Arrival in 5 min', dist: '700 m · 19:35' },
@@ -11,16 +15,13 @@ const GUARDS = [
 
 /** Figma "Main buton screen": hold the big button to start the emergency call. */
 function MainButton({ nav }: { nav: Nav }) {
-  const timer = React.useRef<number>();
-  const start = () => { timer.current = window.setTimeout(() => nav.go('intervention-3s'), 600); };
-  const stop = () => window.clearTimeout(timer.current);
+  const hold = useHold(1200, () => nav.go('intervention-3s'));
   return (
     <div className="proto-main">
       <MainHead onMenu={() => nav.go('todo-company-menu')} />
       <div className="proto-main__body">
         <p className="body-1 asp-muted" aria-hidden="true">&nbsp;</p>
-        <button type="button" className="proto-bigbtn is-active" onPointerDown={start} onPointerUp={stop} onPointerLeave={stop}
-          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') nav.go('intervention-3s'); }}>
+        <button type="button" className={'proto-bigbtn is-active' + (hold.pressed ? ' is-pressed' : '')} {...hold.handlers}>
           <span><b className="headline-6">Hold to activate</b><br /><span className="body-1">the emergency call</span></span>
         </button>
         <button type="button" className="proto-alertbtn" onClick={() => nav.go('todo-allert-your-community')}>
@@ -79,13 +80,14 @@ function MapStatus({ nav, title, text, next, dots }: { nav: Nav; title: React.Re
   React.useEffect(() => { const t = setTimeout(() => nav.go(next), 3500); return () => clearTimeout(t); }, []);
   return (
     <div className="proto-mapstatus">
-      <MapView>
+      <MapView focus={[207, 334]}>
         {[[28, 188], [358, 72], [218, 178], [326, 272], [98, 346], [354, 466], [56, 546]].map(([x, y], i) => (
-          <span key={i} className={'proto-pin' + (dots === 'mixed' && (i === 2 || i === 3) ? ' is-guard' : '')} style={{ left: x, top: y }} />
+          <span key={i} className={'proto-pin is-drop' + (dots === 'mixed' && (i === 2 || i === 3) ? ' is-guard' : '')} style={{ left: x, top: y, animationDelay: `${0.5 + i * 0.25}s` }} />
         ))}
-        <span className="proto-pulse" />
-        <h1 className="proto-mapstatus__title">{title}</h1>
+        <MapSearch at={[207, 334]} />
+        <MapMe at={[207, 334]} />
       </MapView>
+      <h1 className="proto-mapstatus__title">{title}</h1>
       <div className="proto-mapstatus__panel">
         <p className="body-1">{text}</p>
         <BottomBar>
@@ -102,12 +104,11 @@ function Coming({ nav, count, calling }: { nav: Nav; count: number; calling?: bo
   const list = GUARDS.slice(0, calling ? count - 1 : count);
   return (
     <div className="proto-coming">
-      <MapView>
-        <span className="proto-pin is-shield" style={{ left: 86, top: 232 }}><Icon name="shield" size={16} /></span>
-        <span className="proto-pin" style={{ left: 262, top: 297 }} />
-        <span className="proto-maplabel subtitle-2" style={{ left: 150, top: 240 }}>497 Evergreen Rd. Roseville</span>
-        <span className="proto-maplabel subtitle-2" style={{ left: 126, top: 406 }}>1. Arrival (5 min)</span>
-        <span className="proto-pin is-guard is-shield" style={{ left: 196, top: 470 }}><Icon name="shield" size={16} /></span>
+      <MapView focus={[150, 480]}>
+        <MapMe at={HOME} />
+        <MapRoute points={ROUTE} mover={<span className="proto-pin is-guard is-shield"><Icon name="shield" size={16} /></span>} />
+        <span className="proto-maplabel subtitle-2" style={{ left: 150, top: 418 }}>497 Evergreen Rd. Roseville</span>
+        <span className="proto-maplabel subtitle-2" style={{ left: 30, top: 330 }}>1. Arrival (5 min)</span>
       </MapView>
       <div className="proto-coming__top">
         <button type="button" className="proto-routebtn" onClick={() => nav.go('intervention-on-site')} aria-label="Guard arrived (demo)">
@@ -179,16 +180,13 @@ function Messages({ nav, typing }: { nav: Nav; typing?: boolean }) {
 function InProgress({ nav, inAction }: { nav: Nav; inAction?: 'two' | 'all' }) {
   const [audio, setAudio] = React.useState(false);
   const [sheet, setSheet] = React.useState(inAction);
-  const timer = React.useRef<number>();
-  const start = () => { timer.current = window.setTimeout(() => nav.go('intervention-recall-3s'), 600); };
-  const stop = () => window.clearTimeout(timer.current);
+  const hold = useHold(1200, () => nav.go('intervention-recall-3s'));
   return (
     <div className="proto-main is-blue">
       <MainHead tone="blue" title="Intervention in progress..." subtitle="2 Guards in action" onSubtitle={() => setSheet('two')} onMenu={() => nav.go('todo-company-menu')} />
       <div className="proto-main__body">
         <button type="button" className="proto-iconbtn proto-wave" aria-label="Audio is recording" onClick={() => setAudio(true)}><Icon name="graphic-eq" /></button>
-        <button type="button" className="proto-bigbtn is-blue" onPointerDown={start} onPointerUp={stop} onPointerLeave={stop}
-          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') nav.go('intervention-recall-3s'); }}>
+        <button type="button" className={'proto-bigbtn is-blue' + (hold.pressed ? ' is-pressed' : '')} {...hold.handlers}>
           <span><b className="headline-6">Hold to call</b><br /><span className="body-1">another security</span></span>
         </button>
         <button type="button" className="proto-alertbtn is-blue" onClick={() => nav.go('todo-allert-your-community')}>
