@@ -9,15 +9,16 @@ import { intervention } from './flows/intervention';
 import { companyProfile } from './flows/companyProfile';
 import { employeeProfile } from './flows/employeeProfile';
 import { securityProfile } from './flows/securityProfile';
+import { securityIdentity } from './flows/securityIdentity';
 
 /** Flows in the order of the Figma "UI Design" page. Each PR adds one. */
-const FLOWS: FlowDef[] = [signin, companySignup, employeeSignup, intervention, companyProfile, employeeProfile, securityProfile];
+const FLOWS: FlowDef[] = [signin, companySignup, employeeSignup, intervention, companyProfile, employeeProfile, securityProfile, securityIdentity];
 
 /** Targets in flows that are not built yet: they show a placeholder. */
-const PENDING = ['Security Tuto1', 'Allert your community', 'Choose Payment Plan', 'Team members', 'Your information Security', 'Phone number Security', 'SIA Information', 'ID Security', 'Payment Info Security'].map(notBuilt);
+const PENDING = ['Security Tuto1', 'Allert your community', 'Choose Payment Plan', 'Team members'].map(notBuilt);
 
 /** Placeholder ids used by earlier flows, now pointing at the built screens. */
-const ALIAS: Record<string, string> = { 'todo-contact-us': 'contact-us', 'todo-terms-and-conditions': 'terms', 'todo-company-menu': 'company-menu', 'todo-team-members': 'team-members', 'todo-choose-payment-plan': 'payment-plans', 'todo-security-profile': 'security-profile', 'todo-security-menu': 'security-menu' };
+const ALIAS: Record<string, string> = { 'todo-contact-us': 'contact-us', 'todo-terms-and-conditions': 'terms', 'todo-company-menu': 'company-menu', 'todo-team-members': 'team-members', 'todo-choose-payment-plan': 'payment-plans', 'todo-security-profile': 'security-profile-empty', 'todo-security-menu': 'security-menu' };
 
 const ALL: Record<string, ScreenDef> = {};
 for (const f of FLOWS) for (const s of f.screens) ALL[s.id] = s;

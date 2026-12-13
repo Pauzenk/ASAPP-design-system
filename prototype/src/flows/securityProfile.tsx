@@ -3,7 +3,7 @@ import { ProfileCard, JobCard, InfoField } from '../../../src';
 import { FlowDef, Nav, Page } from '../kit';
 import { Menu, Notifications, ContactUs, TERMS } from './companyProfile';
 
-type State = 'done' | 'id' | 'sia-soon' | 'sia-expired' | 'review';
+type State = 'done' | 'id' | 'sia-soon' | 'sia-expired' | 'review' | 'empty';
 
 const STATES: Record<State, { note: string; ok: boolean; message?: string }> = {
   done: { note: 'Valid for 2 years more', ok: true },
@@ -11,29 +11,35 @@ const STATES: Record<State, { note: string; ok: boolean; message?: string }> = {
   'sia-soon': { note: 'Valid for 5 days', ok: true, message: 'Your profile doesn’t confirmed yet. Please upload your SIA badge for verification.' },
   'sia-expired': { note: 'Not valid any more', ok: false, message: 'Your SIA badge is not valid any more. Please upload your SIA badge for verification.' },
   review: { note: 'Processing...', ok: false, message: 'Your profile is under review. We will get back to you within 24hours.' },
+  empty: { note: 'Processing...', ok: false, message: 'Please, fill the informations below in order to activate your profile' },
 };
 
 /** Figma "Profile Security Done" and "Profile Security 2–5": the officer's profile card in each verification state. */
 function Profile({ nav, state }: { nav: Nav; state: State }) {
   const s = STATES[state];
   const review = state === 'review';
+  const empty = state === 'empty';
+  const [photo, setPhoto] = React.useState(empty ? '' : 'img/sec-john.jpg');
+  const file = React.useRef<HTMLInputElement>(null);
   return (
     <Page nav={nav} title="Profile Info" pattern>
+      <input ref={file} type="file" accept="image/*" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) setPhoto(URL.createObjectURL(f)); }} />
       <div className="proto-page__card">
         <ProfileCard
           name="John Wick"
-          photo="img/sec-john.jpg"
-          detail="SIA N° 488950-2345"
+          photo={photo || undefined}
+          onAddPhoto={() => file.current?.click()}
+          detail={empty ? 'SIA N° ---' : 'SIA N° 488950-2345'}
           note={s.note}
           confirmed={s.ok}
           warning={!s.ok}
           message={s.message}
           links={[
-            { icon: review ? 'settings' : 'person', label: review ? 'Edit profile' : 'Your information', onClick: () => nav.go('todo-your-information-security') },
-            { icon: 'phone', label: review ? 'Edit phone number' : 'Phone number', onClick: () => nav.go('todo-phone-number-security') },
-            { icon: 'shield', label: 'SIA Information', onClick: () => nav.go('todo-sia-information') },
-            { icon: 'person', label: 'ID card', onClick: () => nav.go('todo-id-security') },
-            { icon: 'credit-card', label: 'Payment information', onClick: () => nav.go('todo-payment-info-security') },
+            { icon: review || empty ? 'settings' : 'person', label: review ? 'Edit profile' : empty ? 'Your Information' : 'Your information', onClick: () => nav.go(empty ? 'security-your-info' : 'security-your-info-done') },
+            { icon: 'phone', label: review ? 'Edit phone number' : 'Phone number', onClick: () => nav.go('security-phone-change') },
+            { icon: 'shield', label: 'SIA Information', accent: empty, onClick: () => nav.go(empty ? 'security-sia' : state === 'sia-expired' ? 'security-sia-invalid' : 'security-sia-full') },
+            { icon: 'person', label: 'ID card', accent: empty, onClick: () => nav.go(empty || state === 'id' ? 'security-id' : 'security-id-done') },
+            { icon: 'credit-card', label: 'Payment information', accent: empty, onClick: () => nav.go('security-payment-info') },
           ]}
           image="img/profile-layers.jpg"
           footerAction="Log out"
@@ -99,6 +105,7 @@ export const securityProfile: FlowDef = {
     { id: 'security-profile-sia-soon', title: 'Profile Security 3', node: '2363:37739', render: (nav) => <Profile nav={nav} state="sia-soon" /> },
     { id: 'security-profile-sia-expired', title: 'Profile Security 4', node: '2363:38484', render: (nav) => <Profile nav={nav} state="sia-expired" /> },
     { id: 'security-profile-review', title: 'Profile Security 5', node: '2363:39229', render: (nav) => <Profile nav={nav} state="review" /> },
+    { id: 'security-profile-empty', title: 'Empty Profile Security', node: '2363:39974', render: (nav) => <Profile nav={nav} state="empty" /> },
     { id: 'security-jobs', title: 'Job completed', node: '2363:43030', render: (nav) => <Jobs nav={nav} /> },
     { id: 'security-jobs-open', title: 'Job completed Open', node: '2363:43044', render: (nav) => <Jobs nav={nav} openFirst /> },
     { id: 'security-contact-us', title: 'Contact us Secur', node: '2363:55856', render: (nav) => <ContactUs nav={nav} phone="+44 795 7274 420" mail="sia@pro-feel.co.uk" /> },
