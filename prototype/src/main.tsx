@@ -6,6 +6,7 @@ import { signin } from './flows/signin';
 import { companySignup } from './flows/companySignup';
 import { employeeSignup } from './flows/employeeSignup';
 import { intervention } from './flows/intervention';
+import { teamPayment } from './flows/teamPayment';
 import { securityIntervention } from './flows/securityIntervention';
 import { securitySignup } from './flows/securitySignup';
 import { companyProfile } from './flows/companyProfile';
@@ -14,10 +15,10 @@ import { securityProfile } from './flows/securityProfile';
 import { securityIdentity } from './flows/securityIdentity';
 
 /** Flows in the order of the Figma "UI Design" page. Each PR adds one. */
-const FLOWS: FlowDef[] = [signin, companySignup, employeeSignup, intervention, securitySignup, securityIntervention, companyProfile, employeeProfile, securityProfile, securityIdentity];
+const FLOWS: FlowDef[] = [signin, companySignup, employeeSignup, intervention, securitySignup, securityIntervention, companyProfile, teamPayment, employeeProfile, securityProfile, securityIdentity];
 
 /** Targets in flows that are not built yet: they show a placeholder. */
-const PENDING = ['Allert your community', 'Choose Payment Plan', 'Team members'].map(notBuilt);
+const PENDING = ['Allert your community'].map(notBuilt);
 
 /** Placeholder ids used by earlier flows, now pointing at the built screens. */
 const ALIAS: Record<string, string> = { 'todo-contact-us': 'contact-us', 'todo-terms-and-conditions': 'terms', 'todo-company-menu': 'company-menu', 'todo-team-members': 'team-members', 'todo-choose-payment-plan': 'payment-plans', 'todo-security-profile': 'security-profile-empty', 'todo-security-menu': 'security-menu' };

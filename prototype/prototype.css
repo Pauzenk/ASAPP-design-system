@@ -194,6 +194,9 @@ a.asp-btn { text-decoration: none; }
 .proto-bigbtn.is-blue { border-color: #ecebeb; }
 .proto-bigbtn.is-counting { background-clip: padding-box; border-color: transparent; }
 .proto-main__head { box-shadow: 0 6px 14px rgba(44, 46, 60, .06); position: relative; z-index: 1; }
+/* Shared page layout (also in the company profile flow) */
+.proto-page { height: 100%; display: flex; flex-direction: column; background: var(--surface); position: relative; }
+/* Intervention, remaining screens */
 /* Intervention for security */
 .proto-secmain, .proto-mappanel, .proto-call { height: 100%; position: relative; overflow: hidden; }
 .proto-sechead { position: absolute; left: 0; right: 0; top: 0; height: 330px; display: grid; grid-template-columns: 1fr auto; grid-template-rows: 40px auto; align-content: start; row-gap: 20px; padding: 32px 24px 0 28px; box-sizing: border-box; clip-path: ellipse(95% 100% at 85% 0); color: #fff; z-index: 1; }
@@ -275,9 +278,41 @@ a.asp-btn { text-decoration: none; }
 .proto-page__bar h1 { margin: 0; }
 .proto-page__scroll { flex: 1; overflow: auto; }
 .proto-page__body { padding: 8px 32px 24px; }
-.proto-page__scroll.asp-pattern .proto-page__body { padding: 0 16px 24px; }
 .proto-page__h { margin: 32px 0 16px; }
 .proto-page__body > p { margin: 0 0 16px; }
+/* Team members and payment plans */
+.proto-team { list-style: none; margin: 16px -16px 0; padding: 0; display: grid; gap: 8px; }
+.proto-team li { display: flex; align-items: center; gap: 16px; padding: 16px; background: #fff; border-radius: 12px; box-shadow: var(--shadow-card); }
+.proto-team li > div { flex: 1; }
+.proto-team li > img, .proto-team__ph { width: 40px; height: 40px; border-radius: 6px; flex: none; overflow: hidden; }
+.proto-team__wait { display: inline-flex; }
+.proto-team li.is-add { padding: 0; background: none; box-shadow: none; border: 1px dashed rgba(227, 109, 59, .45); }
+.proto-team li.is-add button { flex: 1; display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: none; border: 0; cursor: pointer; color: inherit; text-align: left; }
+.proto-team li.is-add button > span { display: grid; }
+.proto-team li.is-add svg { color: #9090a1; }
+.proto-plan__banner { position: relative; overflow: hidden; height: 104px; border-radius: 8px; background: var(--primary-500); color: #fff; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; padding: 0 16px; box-sizing: border-box; }
+.proto-plan__banner::before { content: ''; position: absolute; right: -30px; top: -20px; width: 150px; height: 150px; border-radius: 50%; background: repeating-radial-gradient(circle, rgba(212, 163, 52, .55) 0 1px, transparent 1px 5px); -webkit-mask: radial-gradient(circle, #000 30%, transparent 70%); mask: radial-gradient(circle, #000 30%, transparent 70%); }
+.proto-plan__banner > * { position: relative; }
+.proto-plans { display: grid; gap: 24px; margin: 0 -16px; }
+.proto-plan { background: #fff; border-radius: 16px; box-shadow: var(--shadow-card); padding: 16px 16px 0; }
+.proto-plan h3 { margin: 20px 8px 12px; }
+.proto-plan__list { margin: 0 8px; padding: 0; list-style: none; color: #9090a1; display: grid; gap: 8px; }
+.proto-plan__list li, .proto-dot { position: relative; padding-left: 16px; }
+.proto-plan__list li::before, .proto-dot::before { content: ''; position: absolute; left: 0; top: .6em; width: 7px; height: 7px; border-radius: 50%; background: var(--secondary-500); }
+.proto-plan .proto-bottombar { padding: 24px 8px 16px; }
+.proto-plan.is-short { margin: 0 -16px; }
+.proto-plan.is-short .proto-bottombar { padding-top: 16px; }
+.proto-moreinfo p { color: #9090a1; margin: 0 0 16px; }
+.proto-moreinfo h3 { margin: 20px 0 12px; }
+.proto-sheet__h { margin: 24px 0 12px; }
+.proto-tabs { margin: 24px 0; }
+.proto-dd { color: var(--on-surface-medium); }
+.proto-ddg { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 40px; }
+.proto-ddg__mark { font: 700 12px/1 var(--font-family, inherit); color: #9090a1; text-align: right; }
+.proto-page__body > .proto-bottombar { padding: 24px 0 8px; }
+.proto-sheet__card > h2:empty { display: none; }
+.proto-sheet__card .proto-plan__banner { margin-top: 8px; }
+.proto-page__scroll.asp-pattern .proto-page__body { padding: 0 16px 24px; }
 .proto-page__card .asp-profile { max-width: none; }
 .proto-ink { color: var(--on-surface-high); }
 .proto-menu { height: 100%; position: relative; background: var(--primary-500); color: #fff; display: flex; flex-direction: column; padding: 0 16px; box-sizing: border-box; }
@@ -314,7 +349,6 @@ a.asp-btn { text-decoration: none; }
 .proto-options__hint { padding: 8px 16px; }
 .proto-slots-edit { margin-bottom: 8px; }
 .proto-slots-edit .proto-slot { flex: none; width: 100px; height: 100px; border-radius: 12px; box-sizing: border-box; border: 2px dashed rgba(144, 144, 161, .45); }
-.proto-page__body > .proto-bottombar { padding: 24px 0 8px; }
 
 /* Flow 9: employee profile */
 .proto-emplcard { position: relative; }
