@@ -23,6 +23,8 @@
     "./tokens.css": "./dist/tokens.css",
     "./styles.css": "./dist/styles.css",
     "./patterns/topo.svg": "./dist/patterns/topo.svg",
+    "./patterns/town.svg": "./dist/patterns/town.svg",
+    "./patterns/town-navy.svg": "./dist/patterns/town-navy.svg",
     "./tokens.json": "./tokens/tokens.json"
   },
   "scripts": {

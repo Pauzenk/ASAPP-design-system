@@ -278,15 +278,15 @@
 .asp-notif__text { flex: 1; display: grid; gap: 2px; }
 .overline { text-transform: uppercase; }
 
-/* Pattern — the topographic tile from Figma ("Layer 1", node 613:0), repeated at its original 300px size.
-   The tile is a mask, so its lines take any colour: set --asp-pattern-ink, or use a tone class. */
+/* Pattern — an isometric town seen from above (scripts/town-pattern.py), repeated at its fixed 800 x 400 tile.
+   It never scales with the surface. Override the tile with --asp-pattern-url. */
 .asp-pattern { position: relative; isolation: isolate; }
-.asp-pattern::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--asp-pattern-ink, var(--outline));
-  -webkit-mask: var(--asp-pattern-url, url('./patterns/topo.svg')) 0 0 / 300px 300px repeat; mask: var(--asp-pattern-url, url('./patterns/topo.svg')) 0 0 / 300px 300px repeat; }
-.asp-pattern--cream { background-color: var(--surface); --asp-pattern-ink: var(--outline); }
-.asp-pattern--white { background-color: var(--on-primary-high); --asp-pattern-ink: var(--surface-overlay); }
-.asp-pattern--navy { background-color: var(--primary-500); --asp-pattern-ink: rgba(255, 255, 255, .1); color: var(--on-primary-high); }
-.asp-pattern--peach { background-color: var(--on-primary-medium); --asp-pattern-ink: rgba(227, 109, 59, .3); }
+.asp-pattern::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--asp-pattern-url, url('./patterns/town.svg')) 0 0 / 800px 400px repeat; }
+.asp-pattern--cream { background-color: var(--surface); }
+.asp-pattern--white { background-color: var(--on-primary-high); }
+.asp-pattern--navy { background-color: var(--primary-500); --asp-pattern-url: url('./patterns/town-navy.svg'); color: var(--on-primary-high); }
+.asp-pattern--peach { background-color: var(--on-primary-medium); }
 .asp-job__action { margin-left: auto; align-self: flex-start; }
 .asp-profile__add { padding: 0; border: 0; background: #d9d9e3; cursor: pointer; display: grid; place-items: center; color: #9090a1; }
 .asp-profile__add > span { width: 104px; height: 104px; box-sizing: border-box; border: 2px dashed var(--max-accent); border-radius: 12px; display: grid; place-items: center; }
