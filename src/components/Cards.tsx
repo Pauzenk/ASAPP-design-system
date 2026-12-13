@@ -187,10 +187,12 @@ export interface JobCardProps {
   /** Figma "Open=Yes" shows everything; "Open=No" keeps the header, the first section and the footer. */
   open?: boolean;
   onToggle?: () => void;
+  /** Icon button at the right of the header, e.g. the (i) that explains evidence. */
+  action?: React.ReactNode;
 }
 
 /** Completed-job report card (Figma "Profile/Security/Job complited", Open=Yes / Open=No). */
-export function JobCard({ place, when, avatar, fields, sections = [], onAddPhoto, meta, open = true, onToggle }: JobCardProps) {
+export function JobCard({ place, when, avatar, fields, sections = [], onAddPhoto, meta, open = true, onToggle, action }: JobCardProps) {
   const shown = open ? sections : sections.filter((s, i) => i === 0 || s.keepWhenClosed);
   return (
     <article className={'asp-job' + (open ? ' is-open' : '')}>
@@ -202,6 +204,7 @@ export function JobCard({ place, when, avatar, fields, sections = [], onAddPhoto
           <div className="subtitle-1">{place}</div>
           {when ? <div className="body-2 asp-muted">{when}</div> : null}
         </div>
+        {action ? <div className="asp-job__action" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>{action}</div> : null}
       </header>
       {open && fields ? <div className="asp-job__fields"><InfoGrid>{fields}</InfoGrid></div> : null}
       {shown.map((s, i) => (
@@ -231,8 +234,14 @@ export interface ProfileCardProps {
   note?: React.ReactNode;
   /** Orange check under the text (Figma "Confirmed=Yes"). */
   confirmed?: boolean;
-  /** Rows with an icon and a chevron, e.g. Edit profile. */
-  links?: { icon: string; label: React.ReactNode; onClick?: () => void }[];
+  /** Blue "!" under the text instead of the check: the account needs something. */
+  warning?: boolean;
+  /** Blue note above the links (what is missing). */
+  message?: React.ReactNode;
+  /** With no photo: show the dashed upload tile and call this when it is pressed. */
+  onAddPhoto?: () => void;
+  /** Rows with an icon and a chevron, e.g. Edit profile. accent marks a row still to fill in. */
+  links?: { icon: string; label: React.ReactNode; onClick?: () => void; accent?: boolean }[];
   /** Picture at the bottom. */
   image?: string;
   /** Text button at the foot, e.g. "Log out". */
@@ -241,11 +250,13 @@ export interface ProfileCardProps {
 }
 
 /** Officer profile card with the photo breaking out of the top edge (Figma "Profile", Confirmed=Yes / No). */
-export function ProfileCard({ name, photo, detail, note, confirmed, links = [], image, footerAction, onFooterAction }: ProfileCardProps) {
+export function ProfileCard({ name, photo, detail, note, confirmed, warning, message, onAddPhoto, links = [], image, footerAction, onFooterAction }: ProfileCardProps) {
   return (
     <article className="asp-profile">
       <div className="asp-profile__photo">
-        {photo ? <img src={photo} alt="" /> : <Avatar shape="square" size={120} name={String(name)} />}
+        {photo ? <img src={photo} alt="" />
+          : onAddPhoto ? <button type="button" className="asp-profile__add" aria-label="Add a photo" onClick={onAddPhoto}><span><Icon name="add-photo" /></span></button>
+          : <Avatar shape="square" size={120} name={String(name)} />}
       </div>
       <div className="asp-profile__head">
         <div className="headline-6 asp-accent">{name}</div>
@@ -256,13 +267,15 @@ export function ProfileCard({ name, photo, detail, note, confirmed, links = [], 
           </div>
         ) : null}
         {confirmed ? <span className="asp-profile__ok" aria-label="Confirmed"><Icon name="check-circle-outline" /></span> : null}
+        {warning ? <span className="asp-profile__warn" aria-label="Needs attention">!</span> : null}
       </div>
+      {message ? <p className="body-2 asp-profile__msg">{message}</p> : null}
       {links.length ? (
         <ul className="asp-profile__links">
           {links.map((l, i) => (
             <li key={i}>
               <button type="button" onClick={l.onClick}>
-                <Icon name={l.icon} /><span className="subtitle-1">{l.label}</span><Icon name="chevron-right" />
+                <Icon name={l.icon} /><span className={'subtitle-1' + (l.accent ? ' asp-accent' : '')}>{l.label}</span><Icon name="chevron-right" />
               </button>
             </li>
           ))}

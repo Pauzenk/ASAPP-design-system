@@ -6,12 +6,17 @@ import { signin } from './flows/signin';
 import { companySignup } from './flows/companySignup';
 import { employeeSignup } from './flows/employeeSignup';
 import { intervention } from './flows/intervention';
+import { companyProfile } from './flows/companyProfile';
+import { employeeProfile } from './flows/employeeProfile';
 
 /** Flows in the order of the Figma "UI Design" page. Each PR adds one. */
-const FLOWS: FlowDef[] = [signin, companySignup, employeeSignup, intervention];
+const FLOWS: FlowDef[] = [signin, companySignup, employeeSignup, intervention, companyProfile, employeeProfile];
 
 /** Targets in flows that are not built yet: they show a placeholder. */
-const PENDING = ['Contact us', 'Security Tuto1', 'Terms and conditions', 'Company menu', 'Allert your community'].map(notBuilt);
+const PENDING = ['Security Tuto1', 'Allert your community', 'Choose Payment Plan', 'Team members'].map(notBuilt);
+
+/** Placeholder ids used by earlier flows, now pointing at the built screens. */
+const ALIAS: Record<string, string> = { 'todo-contact-us': 'contact-us', 'todo-terms-and-conditions': 'terms', 'todo-company-menu': 'company-menu', 'todo-team-members': 'team-members', 'todo-choose-payment-plan': 'payment-plans' };
 
 const ALL: Record<string, ScreenDef> = {};
 for (const f of FLOWS) for (const s of f.screens) ALL[s.id] = s;
@@ -30,7 +35,7 @@ function useHash(): [string, (id: string) => void] {
 
 function App() {
   const [id, go] = useHash();
-  const screen = ALL[id] || ALL[FLOWS[0].screens[0].id];
+  const screen = ALL[ALIAS[id]] || ALL[id] || ALL[FLOWS[0].screens[0].id];
   const nav = React.useMemo(() => ({ go, back: () => history.back() }), []);
   return (
     <div className="proto-app">
