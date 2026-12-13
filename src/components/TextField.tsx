@@ -11,6 +11,8 @@ export interface TextFieldProps {
   /** Shows the Error state and replaces the helper text. */
   error?: string;
   disabled?: boolean;
+  /** Focus the input when it mounts. */
+  autoFocus?: boolean;
   type?: string;
   id?: string;
   onChange?: (value: string) => void;
@@ -23,7 +25,7 @@ export interface TextFieldProps {
 }
 
 /** Outlined text field. Figma states: Inactive, Input, Focused, Error. Focus is live. */
-export function TextField({ label, value, defaultValue, placeholder, helper, error, disabled, type = 'text', id, onChange, variant = 'stacked', trailing, inputMode, className }: TextFieldProps) {
+export function TextField({ label, value, defaultValue, placeholder, helper, error, disabled, autoFocus, type = 'text', id, onChange, variant = 'stacked', trailing, inputMode, className }: TextFieldProps) {
   const autoId = React.useId ? React.useId() : 'asp-tf';
   const fid = id || autoId;
   if (variant === 'outlined') {
@@ -31,7 +33,7 @@ export function TextField({ label, value, defaultValue, placeholder, helper, err
       <div className={'asp-ofield' + (placeholder ? ' has-placeholder' : '') + (error ? ' is-error' : '') + (disabled ? ' is-disabled' : '') + (className ? ' ' + className : '')}>
         <div className="asp-ofield__box">
           <input id={fid} className="asp-ofield__input body-1" type={type} value={value} defaultValue={defaultValue} inputMode={inputMode}
-            placeholder={placeholder || ' '} disabled={disabled} aria-invalid={!!error} aria-label={label ? undefined : placeholder}
+            placeholder={placeholder || ' '} disabled={disabled} autoFocus={autoFocus} aria-invalid={!!error} aria-label={label ? undefined : placeholder}
             onChange={onChange ? (e) => onChange(e.target.value) : undefined} />
           {label ? <label className="asp-ofield__label caption" htmlFor={fid}>{label}</label> : null}
           {error ? <Icon name="error" size={24} className="asp-ofield__icon" /> : trailing ? <span className="asp-ofield__trailing">{trailing}</span> : null}
@@ -45,7 +47,7 @@ export function TextField({ label, value, defaultValue, placeholder, helper, err
       <label className="asp-field__label caption" htmlFor={fid}>{label}</label>
       <div className="asp-field__box">
         <input id={fid} className="asp-field__input body-1" type={type} value={value} defaultValue={defaultValue}
-          placeholder={placeholder} disabled={disabled} aria-invalid={!!error}
+          placeholder={placeholder} disabled={disabled} autoFocus={autoFocus} aria-invalid={!!error}
           onChange={onChange ? (e) => onChange(e.target.value) : undefined} />
         {error ? <Icon name="error" size={20} className="asp-field__icon" /> : null}
       </div>
