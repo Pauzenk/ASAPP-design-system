@@ -3,14 +3,18 @@ import { Button, Icon, TextField, ProfileCard, JobCard, InfoField } from '../../
 import { FlowDef, Nav, BottomBar, BottomSheet, PhoneNumberFields, Page } from '../kit';
 
 /** Figma "Company menu": dark drawer with the profile and the menu links. */
-export function Menu({ nav, who = 'company' }: { nav: Nav; who?: 'company' | 'employee' }) {
+export function Menu({ nav, who = 'company' }: { nav: Nav; who?: 'company' | 'employee' | 'security' }) {
   const e = who === 'employee';
+  const sec = who === 'security';
   const items = [
-    { icon: 'history', label: 'History', to: e ? 'employee-history' : 'company-history' },
-    { icon: 'notifications', label: 'Notifications', to: e ? 'employee-notifications' : 'company-notifications' },
-    { icon: 'send', label: 'Contact us', to: e ? 'employee-contact-us' : 'contact-us' },
-    { icon: 'info', label: 'Terms and conditions', to: e ? 'employee-terms' : 'terms' },
+    sec ? { icon: 'history', label: 'Jobs completed', to: 'security-jobs' } : { icon: 'history', label: 'History', to: e ? 'employee-history' : 'company-history' },
+    { icon: 'notifications', label: 'Notifications', to: sec ? 'security-notifications' : e ? 'employee-notifications' : 'company-notifications' },
+    { icon: 'send', label: 'Contact us', to: sec ? 'security-contact-us' : e ? 'employee-contact-us' : 'contact-us' },
+    { icon: 'info', label: 'Terms and conditions', to: sec ? 'security-terms' : e ? 'employee-terms' : 'terms' },
   ];
+  const me = sec ? { to: 'security-profile', img: 'img/sec-john.jpg', title: 'John Wick', sub: 'SIA N° 488950-2345' }
+    : e ? { to: 'employee-profile', img: 'img/empl-mila.jpg', title: 'Your Profile', sub: 'Irish Pub' }
+    : { to: 'company-profile', img: 'img/company-photo.jpg', title: 'Your Profile', sub: 'Two Security Asapp' };
   return (
     <div className="proto-menu">
       <div className="proto-menu__edge" aria-hidden="true" />
@@ -18,9 +22,9 @@ export function Menu({ nav, who = 'company' }: { nav: Nav; who?: 'company' | 'em
         <button type="button" className="proto-iconbtn is-light" aria-label="Close menu" onClick={nav.back}><Icon name="close" /></button>
         <h1 className="headline-6">Menu</h1>
       </header>
-      <button type="button" className="proto-menu__me" onClick={() => nav.go(e ? 'employee-profile' : 'company-profile')}>
-        <img src={e ? 'img/empl-mila.jpg' : 'img/company-photo.jpg'} alt="" />
-        <span><b className="headline-6">Your Profile</b><span className="body-2">{e ? 'Irish Pub' : 'Two Security Asapp'}</span></span>
+      <button type="button" className="proto-menu__me" onClick={() => nav.go(me.to)}>
+        <img src={me.img} alt="" />
+        <span><b className="headline-6">{me.title}</b><span className="body-2">{me.sub}</span></span>
       </button>
       <ul className="proto-menu__list">
         {items.map((i) => <li key={i.to}><button type="button" className="subtitle-2" onClick={() => nav.go(i.to)}><Icon name={i.icon} />{i.label}</button></li>)}
@@ -115,7 +119,7 @@ export function History({ nav, openFirst }: { nav: Nav; openFirst?: boolean }) {
 }
 
 /** Figma "History Company Notifications". */
-export function Notifications({ nav }: { nav: Nav }) {
+export function Notifications({ nav, who }: { nav: Nav; who?: 'security' }) {
   const N = ({ img, title, icon, map, text, actions }: { img: string; title: string; icon: string; map?: string; text?: string; actions?: React.ReactNode }) => (
     <article className="proto-ncard">
       <header><img src={img} alt="" /><div><div className="subtitle-1">{title}</div><div className="body-2 asp-muted">8 April 2021, 11:15 pm</div></div><Icon name={icon} /></header>
@@ -128,9 +132,19 @@ export function Notifications({ nav }: { nav: Nav }) {
     <Page nav={nav} title="Notifications" pattern>
       <div className="proto-history">
         <N img="img/pub-logo.png" title="Irish Pub: Minor accident" icon="error-outline" map="img/notif-map-1.jpg" text="Irish Pub notified the neighborhood about a minor accident around the area." />
-        <N img="img/av-john.png" title="John arrived on site" icon="check-circle-outline" actions={<><Button variant="text" onClick={() => nav.go('intervention-on-site')}>Confirm</Button><a className="asp-btn asp-btn--text button" href="tel:+440000000000">Call John</a></>} />
-        <N img="img/av-john.png" title="John confirmed the intervention" icon="check-circle-outline" actions={<><a className="asp-btn asp-btn--text button" href="tel:+440000000000">Call John</a><Button variant="text" onClick={() => nav.go('intervention-messages')}>Send the message</Button></>} />
-        <N img="img/av-alice.png" title="Alice cancelled the intervention" icon="error-outline" />
+        {who === 'security' ? (
+          <>
+            <N img="img/pub-logo.png" title="Irish Pub evaluated the intervention" icon="check-circle-outline" actions={<Button variant="text" onClick={() => nav.go('security-jobs-open')}>See the intervention</Button>} />
+            <N img="img/pub-logo.png" title="Irish Pub confirmed the intervention" icon="check-circle-outline" actions={<><Button variant="text" onClick={() => nav.go('security-cancelled')}>Cancel</Button><Button variant="text" onClick={() => nav.go('security-navigation')}>Start</Button></>} />
+            <N img="img/pub-logo.png" title="Irish Pub cancelled the intervention" icon="error-outline" />
+          </>
+        ) : (
+          <>
+            <N img="img/av-john.png" title="John arrived on site" icon="check-circle-outline" actions={<><Button variant="text" onClick={() => nav.go('intervention-on-site')}>Confirm</Button><a className="asp-btn asp-btn--text button" href="tel:+440000000000">Call John</a></>} />
+            <N img="img/av-john.png" title="John confirmed the intervention" icon="check-circle-outline" actions={<><a className="asp-btn asp-btn--text button" href="tel:+440000000000">Call John</a><Button variant="text" onClick={() => nav.go('intervention-messages')}>Send the message</Button></>} />
+            <N img="img/av-alice.png" title="Alice cancelled the intervention" icon="error-outline" />
+          </>
+        )}
         <N img="img/av-johnwick-dark.png" title="John Wick: Minor accident" icon="error-outline" map="img/notif-map-2.jpg" text="John Wick notified the neighborhood about a minor accident around the area." />
       </div>
     </Page>
@@ -138,14 +152,14 @@ export function Notifications({ nav }: { nav: Nav }) {
 }
 
 /** Figma "Contact us". */
-export function ContactUs({ nav }: { nav: Nav }) {
+export function ContactUs({ nav, phone = '+44 754 0725 853', mail = 'asapp@pro-feel.co.uk' }: { nav: Nav; phone?: string; mail?: string }) {
   return (
     <Page nav={nav} title="Contact us">
       <h2 className="subtitle-1 asp-accent proto-page__h">Any question?</h2>
       <p className="body-2">Asapp is a security mobile application based in London and providing door supervisors and security guards. If you have any suggestions or questions, please do not hesitate to contact our team</p>
       <div className="proto-contact">
-        <a href="tel:+447540725853"><b className="subtitle-1">+44 754 0725 853</b><span className="body-2 asp-muted">Number</span></a>
-        <a href="mailto:asapp@pro-feel.co.uk"><b className="subtitle-1">asapp@pro-feel.co.uk</b><span className="body-2 asp-muted">Mail</span></a>
+        <a href={'tel:' + phone.replace(/\s/g, '')}><b className="subtitle-1">{phone}</b><span className="body-2 asp-muted">Number</span></a>
+        <a href={'mailto:' + mail}><b className="subtitle-1">{mail}</b><span className="body-2 asp-muted">Mail</span></a>
       </div>
     </Page>
   );
