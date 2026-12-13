@@ -70,7 +70,7 @@ body { background: #ececf2; color: var(--on-surface-high); font-family: var(--fo
 
 /* Welcome */
 .proto-welcome { height: 100%; display: flex; flex-direction: column; }
-.proto-welcome__art { height: 600px; flex: none; position: relative; }
+.proto-welcome__art { height: auto; flex: 0 1 600px; min-height: 260px; position: relative; }
 .proto-welcome__logo { padding: 72px 32px 0; }
 .proto-welcome__dot { position: absolute; left: 16px; top: 477px; width: 78px; height: 78px; border-radius: 50%; background: var(--secondary-500); box-shadow: 0 0 0 16px rgba(255, 247, 240, .8); }
 .proto-welcome__panel { flex: 1; background: var(--surface); padding: 40px 32px 0; display: flex; flex-direction: column; }
@@ -461,12 +461,26 @@ a.asp-btn { text-decoration: none; }
   .proto-app { display: block; height: 100%; }
   .proto-stage { position: fixed; inset: 0; padding: 0; display: block; }
   .proto-meta { display: none; }
-  .proto-phone { position: absolute; left: 50%; top: 50%; width: 414px; height: 896px; max-width: none; margin: -448px 0 0 -207px; border-radius: 0; box-shadow: none; transform: scale(var(--k, 1)); }
+  .proto-phone { position: absolute; left: 0; top: 0; width: 414px; height: var(--ph, 896px); max-width: none; margin: 0; border-radius: 0; box-shadow: none; transform-origin: 0 0; transform: scale(var(--k, 1)); }
   .proto-nav { position: fixed; z-index: 30; left: 0; top: 0; bottom: 0; width: 280px; max-height: none; transform: translateX(-105%); transition: transform .35s cubic-bezier(.2, .8, .2, 1); box-shadow: 8px 0 30px rgba(44, 46, 60, .2); }
   .proto-nav.is-open { transform: none; }
   .proto-nav__scrim { display: block; position: fixed; inset: 0; z-index: 29; background: rgba(44, 46, 60, .4); animation: proto-fade .3s ease both; }
   .proto-screens { display: grid; align-content: center; gap: 3px; position: fixed; z-index: 31; right: 6px; bottom: 6px; width: 28px; height: 28px; padding: 0 8px; border: 0; border-radius: 50%; background: rgba(44, 46, 60, .22); backdrop-filter: blur(6px); cursor: pointer; }
   .proto-screens span { display: block; height: 2px; border-radius: 1px; background: #fff; }
+}
+/* Shorter phones: the app keeps the full width, so tighten the tallest screens to fit the height */
+@media (max-width: 600px) {
+  .proto-phone { container-type: size; }
+  @container (max-height: 860px) {
+    .proto-main__head { height: 206px; padding-top: 48px; }
+    .proto-main__body { padding-top: 28px; }
+    .proto-main.is-blue .proto-main__body { padding-top: 20px; }
+  }
+  @container (max-height: 780px) {
+    .proto-main__head { height: 184px; padding-top: 40px; }
+    .proto-main__body { padding-top: 16px; }
+    .proto-main .proto-bottombar { padding-bottom: 20px; }
+  }
 }
 @keyframes proto-fade { from { opacity: 0; } }
 
