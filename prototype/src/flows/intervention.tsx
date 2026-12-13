@@ -46,7 +46,7 @@ function Countdown({ nav, from, recall }: { nav: Nav; from: number; recall?: boo
       {recall ? <MainHead tone="blue" title="Intervention in progress..." subtitle="2 Guards in action" onMenu={() => nav.go('todo-company-menu')} />
         : <MainHead onMenu={() => nav.go('todo-company-menu')} />}
       <div className="proto-main__body">
-        <div className="proto-count" aria-live="assertive"><b className="headline-4">{Math.max(n, 1)}s</b><span className="body-1">to emergency call</span></div>
+        <div className="proto-count" aria-live="assertive"><b key={n} className="headline-4">{Math.max(n, 1)}s</b><span className="body-1">to emergency call</span></div>
         {recall ? (
           <button type="button" className="proto-bigbtn is-blue" aria-label="Stop calling another security" onClick={() => nav.go('intervention-in-progress')}>
             <span><b className="headline-6">Hold to call</b><br /><span className="body-1">another security</span></span>

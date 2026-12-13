@@ -34,7 +34,7 @@ function Hello({ go }: { go: (id: string) => void }) {
           <TextField variant="outlined" label="Surname" defaultValue="Hannot" />
         </div>
         <TextField variant="outlined" label="Email address" defaultValue="address@mail.com" type="email" inputMode="email" />
-        <Checkbox checked={agree} onChange={setAgree} label={<span className="body-1">Ok, I agree with <a className="proto-link" href="#/todo-terms-and-conditions">terms and conditions</a></span>} />
+        <Checkbox checked={agree} onChange={setAgree} label={<span className="body-1">Ok, I agree with <a className="proto-link" href="#terms">terms and conditions</a></span>} />
       </div>
     </Screen>
   );

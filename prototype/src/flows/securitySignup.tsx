@@ -40,7 +40,7 @@ function SecurityInfo({ nav }: { nav: Nav }) {
         <TextField variant="outlined" placeholder="Adresse e-mail" type="email" inputMode="email" />
         <TextField variant="outlined" placeholder="UK Postcode" value={postcode} onChange={(v) => setPostcode(v.toUpperCase())}
           trailing={<span className="asp-muted" aria-hidden="true"><Icon name="expand-more" /></span>} />
-        <Checkbox checked={agree} onChange={setAgree} label={<span className="body-1">Ok, I agree with <a className="proto-link" href="#/todo-terms-and-conditions">terms and conditions</a></span>} />
+        <Checkbox checked={agree} onChange={setAgree} label={<span className="body-1">Ok, I agree with <a className="proto-link" href="#terms">terms and conditions</a></span>} />
       </div>
     </Screen>
   );

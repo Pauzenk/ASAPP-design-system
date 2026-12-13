@@ -437,3 +437,86 @@ a.asp-btn { text-decoration: none; }
 @keyframes proto-glow { 0%, 100% { box-shadow: 0 0 24px 4px rgba(var(--glow), .35); } 50% { box-shadow: 0 0 48px 16px rgba(var(--glow), .6); } }
 @keyframes proto-wavering { from { transform: scale(.94); opacity: .9; } to { transform: scale(1.22); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .proto-bigbtn.is-pressed::before, .proto-bigbtn.is-pressed::after, .proto-bigbtn.is-counting::after { animation: none; } }
+
+/* ---------- App shell: a real app on phones, a framed preview on desktop ---------- */
+.proto-phone { isolation: isolate; }
+.proto-layer { position: absolute; inset: 0; background: var(--surface); will-change: transform; }
+.proto-layer > * { height: 100%; }
+.proto-layer.is-enter { animation: proto-push .42s cubic-bezier(.2, .8, .2, 1) both; z-index: 2; box-shadow: -12px 0 30px rgba(44, 46, 60, .12); }
+.proto-layer.is-leave { animation: proto-under .42s cubic-bezier(.2, .8, .2, 1) both; z-index: 1; }
+.proto-layer.is-enter-back { animation: proto-under-back .42s cubic-bezier(.2, .8, .2, 1) both; z-index: 1; }
+.proto-layer.is-leave-back { animation: proto-pop .42s cubic-bezier(.2, .8, .2, 1) both; z-index: 2; box-shadow: -12px 0 30px rgba(44, 46, 60, .12); }
+@keyframes proto-push { from { transform: translateX(100%); } }
+@keyframes proto-under { to { transform: translateX(-28%); filter: brightness(.92); } }
+@keyframes proto-under-back { from { transform: translateX(-28%); filter: brightness(.92); } }
+@keyframes proto-pop { to { transform: translateX(100%); } }
+.proto-screens { display: none; }
+.proto-nav__scrim { display: none; }
+
+@media (max-width: 600px) {
+  html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+  body { background: var(--surface); }
+  .proto-app { display: block; height: 100%; }
+  .proto-stage { position: fixed; inset: 0; padding: 0; display: block; }
+  .proto-meta { display: none; }
+  .proto-phone { position: absolute; left: 50%; top: 50%; width: 414px; height: 896px; max-width: none; margin: -448px 0 0 -207px; border-radius: 0; box-shadow: none; transform: scale(var(--k, 1)); }
+  .proto-nav { position: fixed; z-index: 30; left: 0; top: 0; bottom: 0; width: 280px; max-height: none; transform: translateX(-105%); transition: transform .35s cubic-bezier(.2, .8, .2, 1); box-shadow: 8px 0 30px rgba(44, 46, 60, .2); }
+  .proto-nav.is-open { transform: none; }
+  .proto-nav__scrim { display: block; position: fixed; inset: 0; z-index: 29; background: rgba(44, 46, 60, .4); animation: proto-fade .3s ease both; }
+  .proto-screens { display: grid; align-content: center; gap: 3px; position: fixed; z-index: 31; right: 6px; bottom: 6px; width: 28px; height: 28px; padding: 0 8px; border: 0; border-radius: 50%; background: rgba(44, 46, 60, .22); backdrop-filter: blur(6px); cursor: pointer; }
+  .proto-screens span { display: block; height: 2px; border-radius: 1px; background: #fff; }
+}
+@keyframes proto-fade { from { opacity: 0; } }
+
+/* ---------- Micro-interactions ---------- */
+.proto-ink { position: absolute; border-radius: 50%; background: currentColor; opacity: .18; pointer-events: none; transform: scale(0); animation: proto-ink .6s cubic-bezier(.2, .8, .2, 1) forwards; }
+@keyframes proto-ink { to { transform: scale(1); opacity: 0; } }
+.proto-phone button, .proto-phone .asp-btn, .proto-phone .asp-chip { transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), background-color .2s, box-shadow .2s, color .2s, border-color .2s; -webkit-tap-highlight-color: transparent; }
+.proto-phone button:not(.proto-bigbtn):not(:disabled):active, .proto-phone .asp-btn:not(:disabled):active, .proto-phone .asp-chip:active { transform: scale(.95); transition-duration: .1s; }
+.proto-phone .asp-btn--contained:not(:disabled):hover { box-shadow: 0 6px 14px -6px rgba(44, 46, 60, .5); }
+
+/* Sheets rise with a little spring, the backdrop fades in */
+.proto-sheet__scrim { animation: proto-fade .3s ease both; }
+.proto-sheet__card { animation: proto-rise .45s cubic-bezier(.2, .9, .25, 1.05) both; }
+@keyframes proto-rise { from { transform: translateY(100%); } }
+
+/* Content settles in: headings, cards and list rows fade up one after another */
+.proto-layer.is-enter .proto-title, .proto-layer.is-enter .proto-sub, .proto-layer.is-enter .proto-page__h,
+.proto-history > *, .proto-guards > *, .asp-profile, .asp-profile__links li, .proto-menu__list li, .proto-menu__me,
+.proto-form > *, .proto-plan, .proto-team li, .proto-options li, .proto-stats > *, .proto-ncard {
+  animation: proto-up .5s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes proto-up { from { opacity: 0; transform: translateY(14px); } }
+.proto-history > :nth-child(2), .proto-guards > :nth-child(2), .asp-profile__links li:nth-child(1), .proto-menu__list li:nth-child(1), .proto-form > :nth-child(2), .proto-options li:nth-child(2) { animation-delay: .06s; }
+.proto-history > :nth-child(3), .proto-guards > :nth-child(3), .asp-profile__links li:nth-child(2), .proto-menu__list li:nth-child(2), .proto-form > :nth-child(3), .proto-options li:nth-child(3) { animation-delay: .12s; }
+.proto-history > :nth-child(4), .asp-profile__links li:nth-child(3), .proto-menu__list li:nth-child(3), .proto-options li:nth-child(4) { animation-delay: .18s; }
+.proto-history > :nth-child(n+5), .asp-profile__links li:nth-child(n+4), .proto-menu__list li:nth-child(4), .proto-options li:nth-child(n+5) { animation-delay: .24s; }
+.asp-profile__photo > * { animation: proto-pop-in .55s .1s cubic-bezier(.34, 1.56, .64, 1) both; }
+.asp-profile__ok, .asp-profile__warn { display: inline-grid; animation: proto-pop-in .5s .35s cubic-bezier(.34, 1.56, .64, 1) both; }
+@keyframes proto-pop-in { from { opacity: 0; transform: scale(.6); } }
+
+/* Welcome and thank-you screens: the dot bounces in, the text follows */
+.proto-welcome__dot { animation: proto-pop-in .7s .15s cubic-bezier(.34, 1.56, .64, 1) both; }
+.proto-welcome__panel > * { animation: proto-up .55s cubic-bezier(.2, .8, .2, 1) both; }
+.proto-welcome__panel > :nth-child(2) { animation-delay: .08s; }
+.proto-welcome__panel > :nth-child(3) { animation-delay: .16s; }
+
+/* Countdown digit ticks with a small pop */
+.proto-count b { animation: proto-tick .5s cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes proto-tick { from { transform: scale(1.35); opacity: .4; } }
+
+/* Fields: the outline eases in when focused */
+.asp-ofield__box, .asp-field__box { transition: border-color .2s, box-shadow .25s; }
+
+/* Menus slide in from the left and back out to the left */
+.proto-layer.is-enter.is-side { animation-name: proto-drawer; box-shadow: 12px 0 30px rgba(44, 46, 60, .18); }
+.proto-layer.is-leave-back.is-side { animation-name: proto-drawer-out; box-shadow: 12px 0 30px rgba(44, 46, 60, .18); }
+.proto-layer.is-leave.is-under-side { animation-name: proto-under-side; }
+.proto-layer.is-enter-back.is-under-side { animation-name: proto-under-side-back; }
+@keyframes proto-drawer { from { transform: translateX(-100%); } }
+@keyframes proto-drawer-out { to { transform: translateX(-100%); } }
+@keyframes proto-under-side { to { transform: translateX(18%); filter: brightness(.85); } }
+@keyframes proto-under-side-back { from { transform: translateX(18%); filter: brightness(.85); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .proto-layer, .proto-layer * , .proto-phone *, .proto-nav { animation-duration: 1ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+}
