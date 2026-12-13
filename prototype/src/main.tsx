@@ -92,7 +92,12 @@ function App() {
   useRipples();
   React.useEffect(() => setMenu(false), [current.id]);
   React.useLayoutEffect(() => {
-    const fit = () => document.documentElement.style.setProperty('--k', String(Math.min(innerWidth / 414, innerHeight / 896)));
+    // Fill the whole screen: scale to the full width, then stretch the height to whatever is left.
+    const fit = () => {
+      const k = innerWidth / 414;
+      document.documentElement.style.setProperty('--k', String(k));
+      document.documentElement.style.setProperty('--ph', innerHeight / k + 'px');
+    };
     fit();
     addEventListener('resize', fit);
     return () => removeEventListener('resize', fit);
