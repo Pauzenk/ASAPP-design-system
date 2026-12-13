@@ -240,3 +240,8 @@ a.asp-btn { text-decoration: none; }
 .proto-slots-edit { margin-bottom: 8px; }
 .proto-slots-edit .proto-slot { flex: none; width: 100px; height: 100px; border-radius: 12px; box-sizing: border-box; border: 2px dashed rgba(144, 144, 161, .45); }
 .proto-page__body > .proto-bottombar { padding: 24px 0 8px; }
+
+/* Flow 9: employee profile */
+.proto-emplcard { position: relative; }
+.proto-emplcard__photo { position: absolute; z-index: 1; top: 0; left: calc(50% - 60px); width: 120px; height: 120px; padding: 0; border: 0; border-radius: var(--radius-md); background: none; cursor: pointer; }
+.proto-sheet__actions:has(> :nth-child(2)) { justify-content: space-between; }

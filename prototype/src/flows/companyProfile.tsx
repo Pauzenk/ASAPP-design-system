@@ -3,12 +3,13 @@ import { Button, Icon, TextField, ProfileCard, JobCard, InfoField } from '../../
 import { FlowDef, Nav, BottomBar, BottomSheet, PhoneNumberFields, Page } from '../kit';
 
 /** Figma "Company menu": dark drawer with the profile and the menu links. */
-function Menu({ nav }: { nav: Nav }) {
+export function Menu({ nav, who = 'company' }: { nav: Nav; who?: 'company' | 'employee' }) {
+  const e = who === 'employee';
   const items = [
-    { icon: 'history', label: 'History', to: 'company-history' },
-    { icon: 'notifications', label: 'Notifications', to: 'company-notifications' },
-    { icon: 'send', label: 'Contact us', to: 'contact-us' },
-    { icon: 'info', label: 'Terms and conditions', to: 'terms' },
+    { icon: 'history', label: 'History', to: e ? 'employee-history' : 'company-history' },
+    { icon: 'notifications', label: 'Notifications', to: e ? 'employee-notifications' : 'company-notifications' },
+    { icon: 'send', label: 'Contact us', to: e ? 'employee-contact-us' : 'contact-us' },
+    { icon: 'info', label: 'Terms and conditions', to: e ? 'employee-terms' : 'terms' },
   ];
   return (
     <div className="proto-menu">
@@ -17,9 +18,9 @@ function Menu({ nav }: { nav: Nav }) {
         <button type="button" className="proto-iconbtn is-light" aria-label="Close menu" onClick={nav.back}><Icon name="close" /></button>
         <h1 className="headline-6">Menu</h1>
       </header>
-      <button type="button" className="proto-menu__me" onClick={() => nav.go('company-profile')}>
-        <img src="img/company-photo.jpg" alt="" />
-        <span><b className="headline-6">Your Profile</b><span className="body-2">Two Security Asapp</span></span>
+      <button type="button" className="proto-menu__me" onClick={() => nav.go(e ? 'employee-profile' : 'company-profile')}>
+        <img src={e ? 'img/empl-mila.jpg' : 'img/company-photo.jpg'} alt="" />
+        <span><b className="headline-6">Your Profile</b><span className="body-2">{e ? 'Irish Pub' : 'Two Security Asapp'}</span></span>
       </button>
       <ul className="proto-menu__list">
         {items.map((i) => <li key={i.to}><button type="button" className="subtitle-2" onClick={() => nav.go(i.to)}><Icon name={i.icon} />{i.label}</button></li>)}
@@ -77,7 +78,7 @@ const JOBS = [
 ];
 
 /** Figma "History" / "History Open": completed jobs; tap a card to open the full report. */
-function History({ nav, openFirst }: { nav: Nav; openFirst?: boolean }) {
+export function History({ nav, openFirst }: { nav: Nav; openFirst?: boolean }) {
   const [open, setOpen] = React.useState<number | null>(openFirst ? 0 : null);
   const [info, setInfo] = React.useState(false);
   return (
@@ -114,7 +115,7 @@ function History({ nav, openFirst }: { nav: Nav; openFirst?: boolean }) {
 }
 
 /** Figma "History Company Notifications". */
-function Notifications({ nav }: { nav: Nav }) {
+export function Notifications({ nav }: { nav: Nav }) {
   const N = ({ img, title, icon, map, text, actions }: { img: string; title: string; icon: string; map?: string; text?: string; actions?: React.ReactNode }) => (
     <article className="proto-ncard">
       <header><img src={img} alt="" /><div><div className="subtitle-1">{title}</div><div className="body-2 asp-muted">8 April 2021, 11:15 pm</div></div><Icon name={icon} /></header>
@@ -136,7 +137,21 @@ function Notifications({ nav }: { nav: Nav }) {
   );
 }
 
-const TERMS = `Pro-Feel is a security company based in London and providing door supervisors and security guards manly in the retail and hospitality sectors.
+/** Figma "Contact us". */
+export function ContactUs({ nav }: { nav: Nav }) {
+  return (
+    <Page nav={nav} title="Contact us">
+      <h2 className="subtitle-1 asp-accent proto-page__h">Any question?</h2>
+      <p className="body-2">Asapp is a security mobile application based in London and providing door supervisors and security guards. If you have any suggestions or questions, please do not hesitate to contact our team</p>
+      <div className="proto-contact">
+        <a href="tel:+447540725853"><b className="subtitle-1">+44 754 0725 853</b><span className="body-2 asp-muted">Number</span></a>
+        <a href="mailto:asapp@pro-feel.co.uk"><b className="subtitle-1">asapp@pro-feel.co.uk</b><span className="body-2 asp-muted">Mail</span></a>
+      </div>
+    </Page>
+  );
+}
+
+export const TERMS = `Pro-Feel is a security company based in London and providing door supervisors and security guards manly in the retail and hospitality sectors.
 
 Description du poste
 
@@ -291,19 +306,7 @@ export const companyProfile: FlowDef = {
     { id: 'company-history', title: 'History', node: '2363:54232', render: (nav) => <History nav={nav} /> },
     { id: 'company-history-open', title: 'History Open', node: '2363:54980', render: (nav) => <History nav={nav} openFirst /> },
     { id: 'company-notifications', title: 'History Company Notifications', node: '2363:45296', render: (nav) => <Notifications nav={nav} /> },
-    {
-      id: 'contact-us', title: 'Contact us', node: '2363:32507',
-      render: (nav) => (
-        <Page nav={nav} title="Contact us">
-          <h2 className="subtitle-1 asp-accent proto-page__h">Any question?</h2>
-          <p className="body-2">Asapp is a security mobile application based in London and providing door supervisors and security guards. If you have any suggestions or questions, please do not hesitate to contact our team</p>
-          <div className="proto-contact">
-            <a href="tel:+447540725853"><b className="subtitle-1">+44 754 0725 853</b><span className="body-2 asp-muted">Number</span></a>
-            <a href="mailto:asapp@pro-feel.co.uk"><b className="subtitle-1">asapp@pro-feel.co.uk</b><span className="body-2 asp-muted">Mail</span></a>
-          </div>
-        </Page>
-      ),
-    },
+    { id: 'contact-us', title: 'Contact us', node: '2363:32507', render: (nav) => <ContactUs nav={nav} /> },
     { id: 'terms', title: 'Terms and conditions', node: '2363:34759', render: (nav) => <Page nav={nav} title="Terms and conditions"><p className="body-1 proto-terms">{TERMS}</p></Page> },
     {
       id: 'company-your-info', title: 'Your information change', node: '2363:21426',
