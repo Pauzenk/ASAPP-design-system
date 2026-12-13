@@ -21,7 +21,7 @@ function CompanyInfo({ go }: { go: (id: string) => void }) {
           <TextField variant="outlined" label="Your Surname" defaultValue="Wick" />
         </div>
         <TextField variant="outlined" placeholder="Adresse e-mail" type="email" inputMode="email" />
-        <Checkbox checked={agree} onChange={setAgree} label={<span className="body-1">Ok, I agree with <a className="proto-link" href="#/todo-terms-and-conditions">terms and conditions</a></span>} />
+        <Checkbox checked={agree} onChange={setAgree} label={<span className="body-1">Ok, I agree with <a className="proto-link" href="#terms">terms and conditions</a></span>} />
       </div>
     </Screen>
   );
