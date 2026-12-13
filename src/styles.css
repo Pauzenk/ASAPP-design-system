@@ -287,3 +287,8 @@
 .asp-pattern--white { background-color: var(--on-primary-high); --asp-pattern-ink: var(--surface-overlay); }
 .asp-pattern--navy { background-color: var(--primary-500); --asp-pattern-ink: rgba(255, 255, 255, .1); color: var(--on-primary-high); }
 .asp-pattern--peach { background-color: var(--on-primary-medium); --asp-pattern-ink: rgba(227, 109, 59, .3); }
+.asp-job__action { margin-left: auto; align-self: flex-start; }
+.asp-profile__add { padding: 0; border: 0; background: #d9d9e3; cursor: pointer; display: grid; place-items: center; color: #9090a1; }
+.asp-profile__add > span { width: 104px; height: 104px; box-sizing: border-box; border: 2px dashed var(--max-accent); border-radius: 12px; display: grid; place-items: center; }
+.asp-profile__warn { width: 20px; height: 20px; border-radius: 50%; background: #7f8ebd; color: #fff; font-weight: 700; font-size: 13px; line-height: 20px; }
+.asp-profile__msg { margin: var(--space-4) var(--space-8) 0; color: #7f8ebd; }
