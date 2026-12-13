@@ -263,6 +263,12 @@ a.asp-btn { text-decoration: none; }
 .proto-stats { display: flex; gap: 32px; margin: -4px 0 16px; }
 .proto-stats span { display: inline-flex; align-items: center; gap: 10px; }
 .proto-stats svg { color: var(--max-accent); }
+/* Intervention, remaining screens */
+.proto-sheet__text { margin: 0 0 20px; }
+.proto-guard.is-calling .body-2 { margin-top: 4px; }
+.proto-spinner { width: 24px; height: 24px; border-radius: 50%; border: 3px solid rgba(227, 109, 59, .2); border-top-color: var(--max-accent); animation: proto-spin 1s linear infinite; }
+@keyframes proto-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .proto-spinner { animation-duration: 3s; } }
 /* Company profile, history, contact, terms */
 .proto-page { height: 100%; display: flex; flex-direction: column; background: var(--surface); }
 .proto-page__bar { flex: none; display: flex; align-items: center; gap: 24px; padding: 28px 16px 12px; }
