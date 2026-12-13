@@ -383,3 +383,57 @@ a.asp-btn { text-decoration: none; }
 .proto-camera__gallery { width: 50px; height: 50px; border-radius: 50%; border: 0; background: radial-gradient(circle at 40% 40%, #7fb2e5, #3a6ea5 60%, #c9a24a); cursor: pointer; }
 .proto-camera__shutter { width: 78px; height: 78px; border-radius: 50%; border: 6px solid #333; background: #fff; box-shadow: 0 0 0 2px #555; cursor: pointer; }
 .proto-camera__flip { width: 50px; height: 50px; border-radius: 50%; border: 0; background: #333; color: #fff; display: grid; place-items: center; cursor: pointer; }
+
+/* Map: real street map, Google Maps style motion */
+.proto-map { background: #f6efe6 url('img/map-city.jpg') center top / 414px 896px no-repeat; overflow: hidden; }
+.proto-map__cam { position: absolute; inset: 0; background: inherit; animation: proto-fly 1.6s cubic-bezier(.22, .8, .2, 1) both; }
+@keyframes proto-fly { from { transform: scale(.82); filter: saturate(.6); } to { transform: none; filter: none; } }
+.proto-mapstatus__title { z-index: 1; text-shadow: 0 0 14px #fff, 0 0 6px #fff, 0 0 2px #fff; }
+.proto-maplabel { animation: proto-fadeup .5s .9s ease-out both; }
+@keyframes proto-fadeup { from { opacity: 0; transform: translateY(6px); } }
+.proto-pin.is-drop { animation: proto-drop .55s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes proto-drop { from { opacity: 0; transform: translateY(-36px) scale(.6); } 60% { opacity: 1; } }
+.proto-me { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--max-accent); border: 3px solid #fff; box-sizing: border-box; box-shadow: 0 1px 4px rgba(44, 46, 60, .4), 0 0 0 14px rgba(227, 109, 59, .16); --me: 227, 109, 59; }
+.proto-me.is-blue { background: #4f62a8; box-shadow: 0 1px 4px rgba(44, 46, 60, .4), 0 0 0 14px rgba(79, 98, 168, .16); --me: 79, 98, 168; }
+.proto-me::after { content: ''; position: absolute; inset: -3px; border-radius: 50%; background: rgba(var(--me), .35); animation: proto-ping 2s cubic-bezier(0, .6, .4, 1) infinite; }
+@keyframes proto-ping { from { transform: scale(1); opacity: .9; } to { transform: scale(5); opacity: 0; } }
+.proto-radar { position: absolute; width: 0; height: 0; }
+.proto-radar i { position: absolute; left: -120px; top: -120px; width: 240px; height: 240px; border-radius: 50%; border: 2px solid rgba(227, 109, 59, .5); background: radial-gradient(circle, rgba(227, 109, 59, .14), rgba(227, 109, 59, 0) 70%); animation: proto-radar 3s cubic-bezier(.2, .6, .4, 1) infinite; }
+.proto-radar i:nth-child(2) { animation-delay: 1s; }
+.proto-radar i:nth-child(3) { animation-delay: 2s; }
+@keyframes proto-radar { from { transform: scale(.1); opacity: 1; } to { transform: scale(1.4); opacity: 0; } }
+.proto-route path { fill: none; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: proto-draw 1.4s .5s cubic-bezier(.4, 0, .2, 1) forwards; }
+.proto-route__casing { stroke: #fff; stroke-width: 10; filter: drop-shadow(0 1px 2px rgba(44, 46, 60, .3)); }
+.proto-route__line { stroke: var(--max-accent); stroke-width: 6; }
+@keyframes proto-draw { to { stroke-dashoffset: 0; } }
+.proto-mover { position: absolute; left: 0; top: 0; offset-rotate: 0deg; animation: proto-drive 9s 1.2s cubic-bezier(.45, 0, .55, 1) both; }
+.proto-mover .proto-pin { position: static; display: grid; margin: -17px 0 0 -17px; }
+@keyframes proto-drive { from { offset-distance: 0%; } to { offset-distance: 94%; } }
+.proto-navarrow { display: block; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: #4f62a8; border: 3px solid #fff; box-sizing: border-box; box-shadow: 0 2px 6px rgba(44, 46, 60, .45), 0 0 0 12px rgba(79, 98, 168, .18); }
+@media (prefers-reduced-motion: reduce) {
+  .proto-map__cam, .proto-maplabel, .proto-pin.is-drop { animation: none; }
+  .proto-route path { animation: none; stroke-dashoffset: 0; }
+  .proto-me::after, .proto-radar i { animation: none; opacity: 0; }
+  .proto-mover { animation: none; offset-distance: 94%; }
+}
+
+/* Big button: soft press, real shadows, glow that pulses while held */
+.proto-bigbtn { position: relative; -webkit-tap-highlight-color: transparent; transition: transform .45s cubic-bezier(.34, 1.56, .64, 1), box-shadow .45s ease, filter .45s ease; }
+.proto-bigbtn > span { position: relative; z-index: 1; transition: transform .45s cubic-bezier(.34, 1.56, .64, 1); }
+.proto-bigbtn.is-active, .proto-bigbtn.is-blue, .proto-bigbtn.is-counting { --glow: 236, 133, 80; --deep: 140, 40, 8; }
+.proto-bigbtn.is-blue { --glow: 127, 142, 189; --deep: 40, 50, 100; }
+.proto-bigbtn.is-active, .proto-bigbtn.is-blue {
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .9), inset 0 10px 18px rgba(255, 255, 255, .25), inset 0 -14px 26px rgba(var(--deep), .28),
+    0 18px 30px -10px rgba(var(--glow), .7), 0 6px 12px -4px rgba(44, 46, 60, .25);
+}
+.proto-bigbtn::before, .proto-bigbtn::after { content: ''; position: absolute; inset: -20px; border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity .3s ease; }
+.proto-bigbtn.is-pressed { transform: scale(.955); filter: brightness(.97); transition: transform .14s cubic-bezier(.3, 0, .5, 1), box-shadow .14s ease, filter .14s ease;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .7), inset 0 14px 30px rgba(var(--deep), .45), inset 0 -4px 10px rgba(255, 255, 255, .18),
+    0 4px 10px -6px rgba(var(--glow), .6), 0 1px 3px rgba(44, 46, 60, .2); }
+.proto-bigbtn.is-pressed > span { transform: translateY(2px) scale(.98); }
+.proto-bigbtn.is-pressed::before { opacity: 1; animation: proto-glow 1.1s ease-in-out infinite; }
+.proto-bigbtn.is-pressed::after { opacity: 1; animation: proto-wavering 1.1s cubic-bezier(0, .55, .45, 1) infinite; border: 3px solid rgba(var(--glow), .55); }
+.proto-bigbtn.is-counting::after { opacity: 1; animation: proto-wavering 1s cubic-bezier(0, .55, .45, 1) infinite; border: 3px solid rgba(var(--glow), .5); }
+@keyframes proto-glow { 0%, 100% { box-shadow: 0 0 24px 4px rgba(var(--glow), .35); } 50% { box-shadow: 0 0 48px 16px rgba(var(--glow), .6); } }
+@keyframes proto-wavering { from { transform: scale(.94); opacity: .9; } to { transform: scale(1.22); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .proto-bigbtn.is-pressed::before, .proto-bigbtn.is-pressed::after, .proto-bigbtn.is-counting::after { animation: none; } }

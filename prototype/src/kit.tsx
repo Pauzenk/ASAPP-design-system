@@ -232,9 +232,63 @@ export function Splash({ title, children, actions }: { title: React.ReactNode; c
   );
 }
 
-/** Street map backdrop with markers. The map art is a stand-in until the Figma map image is exported. */
-export function MapView({ children }: { children?: React.ReactNode }) {
-  return <div className="proto-map">{children}</div>;
+type Pt = [number, number];
+
+/**
+ * Street map (the real London map from the Figma navigation screen) with markers on top.
+ * On open the camera eases in on `focus`, like a map app flying to a place.
+ */
+export function MapView({ children, focus = [207, 448] }: { children?: React.ReactNode; focus?: Pt }) {
+  return (
+    <div className="proto-map">
+      <div className="proto-map__cam" style={{ transformOrigin: `${focus[0]}px ${focus[1]}px` }}>{children}</div>
+    </div>
+  );
+}
+
+/** Google Maps style "you are here": dot, accuracy halo and a ring that keeps spreading. */
+export function MapMe({ at, tone }: { at: Pt; tone?: 'blue' }) {
+  return <span className={'proto-me' + (tone ? ' is-' + tone : '')} style={{ left: at[0], top: at[1] }} aria-hidden="true" />;
+}
+
+/** Radar rings spreading from a point while the app looks for guards. */
+export function MapSearch({ at }: { at: Pt }) {
+  return <span className="proto-radar" style={{ left: at[0], top: at[1] }} aria-hidden="true"><i /><i /><i /></span>;
+}
+
+/**
+ * Route line drawn on like a map app (white casing under a coloured line), with an optional
+ * marker that drives along it. `points` are map pixels.
+ */
+export function MapRoute({ points, mover, duration = 9 }: { points: Pt[]; mover?: React.ReactNode; duration?: number }) {
+  const d = 'M' + points.map((p) => p.join(' ')).join(' L');
+  return (
+    <>
+      <svg className="proto-route" viewBox="0 0 414 896" aria-hidden="true">
+        <path className="proto-route__casing" d={d} pathLength={1} />
+        <path className="proto-route__line" d={d} pathLength={1} />
+      </svg>
+      {mover ? <span className="proto-mover" style={{ offsetPath: `path('${d}')`, animationDuration: `${duration}s` } as React.CSSProperties}>{mover}</span> : null}
+    </>
+  );
+}
+
+/** Press-and-hold: `pressed` while the finger is down, `onDone` after `ms`. Enter or Space skips the wait. */
+export function useHold(ms: number, onDone: () => void) {
+  const [pressed, setPressed] = React.useState(false);
+  const timer = React.useRef<number>();
+  const stop = () => { window.clearTimeout(timer.current); setPressed(false); };
+  React.useEffect(() => () => window.clearTimeout(timer.current), []);
+  return {
+    pressed,
+    handlers: {
+      onPointerDown: (e: React.PointerEvent) => { e.currentTarget.setPointerCapture?.(e.pointerId); setPressed(true); timer.current = window.setTimeout(onDone, ms); },
+      onPointerUp: stop,
+      onPointerCancel: stop,
+      onContextMenu: (e: React.MouseEvent) => e.preventDefault(),
+      onKeyDown: (e: React.KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onDone(); } },
+    },
+  };
 }
 
 export { Button };

@@ -1,6 +1,10 @@
 import React from 'react';
 import { Button, Icon, Chip, RouteCard, PatternSurface, Logo, InfoGrid, InfoField, Message, TextField } from '../../../src';
-import { FlowDef, Nav, BottomBar, MapView, MainHead, BottomSheet, Screen, NextRing, Splash } from '../kit';
+import { FlowDef, Nav, BottomBar, MapView, MapMe, MapRoute, MainHead, BottomSheet, Screen, NextRing, Splash } from '../kit';
+
+/** The client on Wardour St and the officer's way there from Lisle St. */
+const CLIENT: [number, number] = [276, 476];
+const ROUTE: [number, number][] = [[400, 135], [205, 232], CLIENT];
 
 const PINS: [number, number][] = [[38, 278], [230, 265], [338, 360], [110, 433], [253, 520], [366, 553], [68, 633], [28, 758], [321, 748]];
 
@@ -21,9 +25,9 @@ function SecMain({ nav, card, inactive, notify }: { nav: Nav; card?: boolean; in
   return (
     <div className="proto-secmain">
       <MapView>
-        {inactive ? null : PINS.map(([x, y], i) => <button key={i} type="button" className="proto-pin is-btn" style={{ left: x, top: y }} aria-label="Client" onClick={() => setOpen(true)} />)}
-        {open ? <span className="proto-pin is-guard" style={{ left: 110, top: 433 }} /> : null}
-        <span className="proto-pin is-guard is-shield" style={{ left: 205, top: 455 }}><Icon name="shield" size={16} /></span>
+        {inactive ? null : PINS.map(([x, y], i) => <button key={i} type="button" className="proto-pin is-btn is-drop" style={{ left: x, top: y, animationDelay: `${0.4 + i * 0.12}s` }} aria-label="Client" onClick={() => setOpen(true)} />)}
+        {open ? <span className="proto-pin is-guard is-drop" style={{ left: 110, top: 433 }} /> : null}
+        <MapMe at={[205, 455]} tone="blue" />
       </MapView>
       <SecHead nav={nav} blue={inactive} />
       {notify ? (
@@ -79,12 +83,12 @@ function IncomingCall({ nav }: { nav: Nav }) {
 function MapPanel({ route, children }: { route?: boolean; children: React.ReactNode }) {
   return (
     <div className="proto-mappanel">
-      <MapView>
-        {route ? <svg className="proto-route" viewBox="0 0 414 896" aria-hidden="true"><polyline points="161,421 270,264 228,246" /></svg> : null}
-        <span className="proto-maplabel subtitle-2" style={{ left: 80, top: 190 }}>Irish Pub: 497 Evergreen Rd. Roseville</span>
-        <span className={'proto-pin' + (route ? '' : ' is-blue')} style={{ left: 228, top: 246 }} />
-        <span className="proto-maplabel subtitle-2" style={{ left: 122, top: 354 }}>0.7 miles</span>
-        <span className={'proto-pin is-shield' + (route ? ' is-guard' : '')} style={{ left: 161, top: 421 }}><Icon name="shield" size={16} /></span>
+      <MapView focus={[300, 300]}>
+        {route ? <MapRoute points={ROUTE} /> : null}
+        <span className="proto-maplabel subtitle-2" style={{ left: 60, top: 420 }}>Irish Pub: 497 Evergreen Rd. Roseville</span>
+        <span className={'proto-pin is-drop' + (route ? '' : ' is-blue')} style={{ left: CLIENT[0], top: CLIENT[1] }} />
+        <span className="proto-maplabel subtitle-2" style={{ left: 250, top: 200 }}>0.7 miles</span>
+        <MapMe at={ROUTE[0]} tone="blue" />
       </MapView>
       <img className="proto-mappanel__logo" src="img/pub-logo.png" alt="O'Donaghue's Irish Pub" />
       <div className="proto-mappanel__panel">{children}</div>
@@ -108,11 +112,10 @@ function Confirming({ nav }: { nav: Nav }) {
 function Navigation({ nav, notify }: { nav: Nav; notify?: boolean }) {
   return (
     <div className="proto-coming">
-      <MapView>
-        <svg className="proto-route" viewBox="0 0 414 896" aria-hidden="true"><polyline points="196,470 304,314 262,297" /></svg>
-        <span className="proto-maplabel subtitle-2" style={{ left: 150, top: 240 }}>497 Evergreen Rd. Roseville</span>
-        <span className="proto-pin" style={{ left: 262, top: 297 }} />
-        <span className="proto-pin is-guard is-shield" style={{ left: 196, top: 470 }}><Icon name="shield" size={16} /></span>
+      <MapView focus={[260, 330]}>
+        <MapRoute points={ROUTE} duration={12} mover={<span className="proto-navarrow" />} />
+        <span className="proto-maplabel subtitle-2" style={{ left: 150, top: 420 }}>497 Evergreen Rd. Roseville</span>
+        <span className="proto-pin is-drop" style={{ left: CLIENT[0], top: CLIENT[1] }} />
       </MapView>
       {notify ? (
         <div className="proto-notif" role="alertdialog" aria-label="Message Irish Pub">
